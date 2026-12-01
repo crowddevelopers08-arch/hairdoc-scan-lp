@@ -3,6 +3,7 @@
 import { useState } from "react"
 import { ArrowLeft, Download, CheckCircle2, Loader2 } from "lucide-react"
 import type { FormData } from "./form-modal"
+import { SiteFooter } from "./site-footer"
 
 interface ResultsViewProps {
   formData: FormData
@@ -717,6 +718,7 @@ export function ResultsView({ formData, capturedImage, onBack }: ResultsViewProp
           </div>
         </div>
       </div>
+      <SiteFooter />
     </div>
   )
 }

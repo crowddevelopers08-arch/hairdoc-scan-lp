@@ -7,6 +7,7 @@ import { InfoSection } from "@/components/info-section"
 import type { FormData } from "@/components/form-modal"
 import { CameraModal } from "@/components/camera-modal"
 import { ScanLoader } from "@/components/scan-loader"
+import { SiteFooter } from "@/components/site-footer"
 
 const ResultsView = dynamic(
   () => import("@/components/results-view").then((m) => m.ResultsView),
@@ -69,6 +70,7 @@ export default function Home() {
     <main className="min-h-screen bg-background">
       <HeroSection onStartScan={handleStartScanFromHero} />
       <InfoSection onStartScan={handleStartScan} />
+      <SiteFooter />
 
       <CameraModal
         open={appState === "camera"}
