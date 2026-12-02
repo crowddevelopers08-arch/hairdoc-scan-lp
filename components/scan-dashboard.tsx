@@ -1,5 +1,6 @@
 import { DateRangePicker } from "@/components/ui/date-range-picker"
 import type { Prisma, PrismaClient } from "@prisma/client"
+import { BOOKING_FORM_NAME, HAIR_CONCERNS } from "@/lib/booking-options"
 
 const problemLabels: Record<string, string> = {
   "hair-fall": "Hair Fall",
@@ -21,6 +22,7 @@ const hairProblems = [
   "frontal-hair-loss",
   "dandruff-scalp-issues",
   "low-hair-density",
+  ...HAIR_CONCERNS,
 ]
 
 const skinProblems = [
@@ -270,8 +272,9 @@ export async function ScanDashboard({
     matchesDateFilter(scan.createdAt, selectedDateFrom, selectedDateTo),
   )
 
-  const hairScans = filteredScans.filter((scan) => isHairProblem(scan.problem) && scan.formName !== "scan lp online consultation")
+  const hairScans = filteredScans.filter((scan) => isHairProblem(scan.problem) && scan.formName !== "scan lp online consultation" && scan.formName !== BOOKING_FORM_NAME)
   const onlineConsultationScans = filteredScans.filter((scan) => scan.formName === "scan lp online consultation")
+  const bookingFormScans = filteredScans.filter((scan) => scan.formName === BOOKING_FORM_NAME)
   const totalPages = Math.max(1, Math.ceil(filteredCount / pageSize))
   const hasNewerPage = currentPage > 1
   const hasOlderPage = currentPage < totalPages
@@ -549,6 +552,7 @@ export async function ScanDashboard({
         <div className="grid gap-6">
           {renderScanGrid(hairScans, "Hair Leads")}
           {renderScanGrid(onlineConsultationScans, "Online Consultation Bookings")}
+          {renderScanGrid(bookingFormScans, "Clinic Consultation Form Leads")}
         </div>
       </div>
     </main>

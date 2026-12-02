@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import type { FormData } from "./form-modal"
+import { CLINIC_LOCATIONS, HAIR_CONCERNS } from "@/lib/booking-options"
 
 interface HeroSectionProps {
   onStartScan: (data: FormData) => void
@@ -21,13 +22,17 @@ export function HeroSection({ onStartScan }: HeroSectionProps) {
   const [showForm, setShowForm] = useState(false)
   const [name, setName] = useState("")
   const [phone, setPhone] = useState("")
+  const [concern, setConcern] = useState(HAIR_CONCERNS[0])
+  const [location, setLocation] = useState(CLINIC_LOCATIONS[0])
+  const [visitDate, setVisitDate] = useState("")
   const [errors, setErrors] = useState<{ name?: string; phone?: string }>({})
+
+  const today = new Date().toISOString().split("T")[0]
 
   const validate = () => {
     const newErrors: { name?: string; phone?: string } = {}
-    if (!name.trim()) newErrors.name = "Name is required"
-    if (!phone.trim()) newErrors.phone = "Phone number is required"
-    else if (!/^\+?[\d\s-]{10,}$/.test(phone)) newErrors.phone = "Please enter a valid phone number"
+    if (!name.trim()) newErrors.name = "Full name is required"
+    if (!/^\d{10}$/.test(phone)) newErrors.phone = "Enter a valid 10-digit mobile number"
     setErrors(newErrors)
     return Object.keys(newErrors).length === 0
   }
@@ -35,12 +40,18 @@ export function HeroSection({ onStartScan }: HeroSectionProps) {
   const handleSubmit = (e: React.SyntheticEvent<HTMLFormElement>) => {
     e.preventDefault()
     if (!validate()) return
-    onStartScan({ name, phone, problem: "hair-fall" })
+    onStartScan({ name: name.trim(), phone, problem: concern, location, visitDate })
     setShowForm(false)
     setName("")
     setPhone("")
+    setConcern(HAIR_CONCERNS[0])
+    setLocation(CLINIC_LOCATIONS[0])
+    setVisitDate("")
     setErrors({})
   }
+
+  const fieldClass =
+    "h-10 w-full rounded-md border border-border/50 bg-background/50 px-3 text-sm text-foreground outline-none [color-scheme:dark] focus:border-primary focus:ring-2 focus:ring-primary/40"
 
   return (
     <section
@@ -237,7 +248,7 @@ export function HeroSection({ onStartScan }: HeroSectionProps) {
 
       {/* ── FORM DIALOG ── */}
       <Dialog open={showForm} onOpenChange={setShowForm}>
-        <DialogContent className="border-primary/20 bg-card/95 backdrop-blur-xl sm:max-w-md">
+        <DialogContent className="max-h-[92vh] overflow-y-auto border-primary/20 bg-card/95 backdrop-blur-xl sm:max-w-md">
           <DialogHeader>
             <DialogTitle className="text-center text-2xl font-bold text-foreground">
               Start Your Hair Analysis
@@ -246,12 +257,14 @@ export function HeroSection({ onStartScan }: HeroSectionProps) {
               Enter your details to continue to camera scan
             </DialogDescription>
           </DialogHeader>
-          <form onSubmit={handleSubmit} className="mt-4 flex flex-col gap-5">
+          <form onSubmit={handleSubmit} noValidate className="mt-2 flex flex-col gap-4">
             <div className="flex flex-col gap-2">
-              <Label htmlFor="hero-name" className="text-foreground">Name</Label>
+              <Label htmlFor="hero-name" className="text-foreground">Full Name</Label>
               <Input
                 id="hero-name"
-                placeholder="Enter your name"
+                autoComplete="name"
+                maxLength={400}
+                placeholder="Enter your full name"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 className="border-border/50 bg-background/50 focus:border-primary focus:ring-primary"
@@ -259,16 +272,46 @@ export function HeroSection({ onStartScan }: HeroSectionProps) {
               {errors.name && <p className="text-sm text-destructive">{errors.name}</p>}
             </div>
             <div className="flex flex-col gap-2">
-              <Label htmlFor="hero-phone" className="text-foreground">Phone Number</Label>
+              <Label htmlFor="hero-phone" className="text-foreground">Mobile Number</Label>
               <Input
                 id="hero-phone"
                 type="tel"
-                placeholder="Enter your phone number"
+                inputMode="numeric"
+                autoComplete="tel-national"
+                maxLength={10}
+                placeholder="10-digit mobile number"
                 value={phone}
-                onChange={(e) => setPhone(e.target.value)}
+                onChange={(e) => setPhone(e.target.value.replace(/\D/g, "").slice(0, 10))}
                 className="border-border/50 bg-background/50 focus:border-primary focus:ring-primary"
               />
               {errors.phone && <p className="text-sm text-destructive">{errors.phone}</p>}
+            </div>
+            <div className="flex flex-col gap-2">
+              <Label htmlFor="hero-concern" className="text-foreground">Hair Concern</Label>
+              <select id="hero-concern" value={concern} onChange={(e) => setConcern(e.target.value)} className={fieldClass}>
+                {HAIR_CONCERNS.map((c) => (
+                  <option key={c} value={c} className="bg-card">{c}</option>
+                ))}
+              </select>
+            </div>
+            <div className="flex flex-col gap-2">
+              <Label htmlFor="hero-location" className="text-foreground">Location</Label>
+              <select id="hero-location" value={location} onChange={(e) => setLocation(e.target.value)} className={fieldClass}>
+                {CLINIC_LOCATIONS.map((l) => (
+                  <option key={l} value={l} className="bg-card">{l}</option>
+                ))}
+              </select>
+            </div>
+            <div className="flex flex-col gap-2">
+              <Label htmlFor="hero-date" className="text-foreground">Preferred Visit Date (optional)</Label>
+              <input
+                id="hero-date"
+                type="date"
+                min={today}
+                value={visitDate}
+                onChange={(e) => setVisitDate(e.target.value)}
+                className={fieldClass}
+              />
             </div>
             <Button
               type="submit"

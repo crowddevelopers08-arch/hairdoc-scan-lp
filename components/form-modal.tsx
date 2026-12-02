@@ -10,7 +10,9 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 export type FormData = {
   name: string
   phone: string
-  problem: "hair-fall" | "crown-thinning" | "frontal-hair-loss" | "dandruff-scalp-issues" | "low-hair-density" | ""
+  problem: string
+  location?: string
+  visitDate?: string
 }
 
 interface FormModalProps {
@@ -104,9 +106,7 @@ export function FormModal({ open, onOpenChange, onSubmit }: FormModalProps) {
             </Label>
             <Select
               value={formData.problem}
-              onValueChange={(value: "hair-fall" | "crown-thinning" | "frontal-hair-loss" | "dandruff-scalp-issues" | "low-hair-density") =>
-                setFormData({ ...formData, problem: value })
-              }
+              onValueChange={(value) => setFormData({ ...formData, problem: value })}
             >
               <SelectTrigger className="border-border/50 bg-background/50 focus:border-primary focus:ring-primary">
                 <SelectValue placeholder="Choose a hair concern" />

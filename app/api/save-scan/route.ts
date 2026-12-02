@@ -81,7 +81,7 @@ async function addNoteToTelecrmLead(leadId: string, name: string, phone: string,
   }
 }
 
-async function syncTelecrmLead(name: string, phone: string, imageUrl: string, formName: string, scheduleSummary: string) {
+async function syncTelecrmLead(name: string, phone: string, imageUrl: string, formName: string, scheduleSummary: string, location = "", concern = "") {
   const apiUrl = process.env.TELECRM_API_URL
   const apiKey = process.env.TELECRM_API_KEY
 
@@ -90,7 +90,7 @@ async function syncTelecrmLead(name: string, phone: string, imageUrl: string, fo
     return { ok: false, status: "missing_config", leadIds: "", leadIdsArr: [] as string[], error: "TeleCRM not configured." }
   }
 
-  const detailsNote = [`Details:`, `Name: ${name}`, `Phone: ${phone}`, `Form: ${formName}`, scheduleSummary ? `Consultation: ${scheduleSummary}` : null, imageUrl ? `Scan Image: ${imageUrl}` : null]
+  const detailsNote = [`Details:`, `Name: ${name}`, `Phone: ${phone}`, `Form: ${formName}`, concern ? `Concern: ${concern}` : null, location ? `Location: ${location}` : null, scheduleSummary ? `Consultation: ${scheduleSummary}` : null, imageUrl ? `Scan Image: ${imageUrl}` : null]
     .filter(Boolean).join(" | ")
 
   const actions = [
@@ -98,6 +98,7 @@ async function syncTelecrmLead(name: string, phone: string, imageUrl: string, fo
     { type: "SYSTEM_NOTE", text: `Form: ${formName}` },
     { type: "SYSTEM_NOTE", text: `Name: ${name}` },
     { type: "SYSTEM_NOTE", text: `Phone: ${phone}` },
+    location ? { type: "SYSTEM_NOTE", text: `Location: ${location}` } : null,
     scheduleSummary ? { type: "SYSTEM_NOTE", text: `Consultation: ${scheduleSummary}` } : null,
     imageUrl ? { type: "SYSTEM_NOTE", text: `Scan Image: ${imageUrl}` } : null,
   ].filter(Boolean)
@@ -195,7 +196,7 @@ export async function POST(req: NextRequest) {
     }
 
     if (scheduleSummary) {
-      scanData.location = scheduleSummary
+      scanData.location = [normalizedLocation, scheduleSummary].filter(Boolean).join(" | ")
     }
 
     let scanId: number | null = null
@@ -225,7 +226,7 @@ export async function POST(req: NextRequest) {
     const imageUrl = scanId && normalizedImageData ? `${origin}/api/scan-image/${scanId}` : ""
 
     // Call TeleCRM and get status
-    const telecrm = await syncTelecrmLead(normalizedName, normalizedPhone, imageUrl, normalizedFormName, scheduleSummary)
+    const telecrm = await syncTelecrmLead(normalizedName, normalizedPhone, imageUrl, normalizedFormName, scheduleSummary, normalizedLocation, normalizedProblem)
 
     // Save TeleCRM status to DB immediately
     await saveTelecrmStatus(prisma, scanId, telecrm)

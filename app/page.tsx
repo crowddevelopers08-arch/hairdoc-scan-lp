@@ -8,6 +8,9 @@ import type { FormData } from "@/components/form-modal"
 import { CameraModal } from "@/components/camera-modal"
 import { ScanLoader } from "@/components/scan-loader"
 import { SiteFooter } from "@/components/site-footer"
+import { RootCausesSection } from "@/components/root-causes-section"
+import { ReviewsSection } from "@/components/reviews-section"
+import { BookingFormSection } from "@/components/booking-form-section"
 
 const ResultsView = dynamic(
   () => import("@/components/results-view").then((m) => m.ResultsView),
@@ -48,6 +51,8 @@ export default function Home() {
         name: formData.name,
         phone: formData.phone,
         problem: formData.problem || "hair-fall",
+        location: formData.location ?? "",
+        consultationDate: formData.visitDate ?? "",
         imageData: capturedImage ?? "",
         pageUrl: typeof window !== "undefined" ? window.location.href : "",
       }),
@@ -70,6 +75,9 @@ export default function Home() {
     <main className="min-h-screen bg-background">
       <HeroSection onStartScan={handleStartScanFromHero} />
       <InfoSection onStartScan={handleStartScan} />
+      <RootCausesSection />
+      <ReviewsSection />
+      <BookingFormSection />
       <SiteFooter />
 
       <CameraModal
