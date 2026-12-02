@@ -12,20 +12,19 @@ const inputStyle: React.CSSProperties = {
   width: "100%",
   height: "48px",
   borderRadius: "10px",
-  border: "1px solid rgba(245,194,0,0.22)",
-  background: "rgba(8,11,18,0.7)",
-  color: "#f2f0eb",
+  border: "1px solid #ddd",
+  background: "#f9f9f9",
+  color: "#1a1a2e",
   padding: "0 14px",
   fontSize: "0.95rem",
   outline: "none",
-  colorScheme: "dark",
 }
 
 const labelStyle: React.CSSProperties = {
   display: "block",
   fontSize: "0.85rem",
   fontWeight: 600,
-  color: "#f2f0eb",
+  color: "#1a1a2e",
   marginBottom: "8px",
 }
 
@@ -84,12 +83,12 @@ export function BookingFormSection() {
   }
 
   return (
-    <section id="book" className="info-section" style={{ scrollMarginTop: "16px" }}>
+    <section id="book" className="info-section" style={{ scrollMarginTop: "16px", background: "#f9f8f4" }}>
       <style>{`
         .bk-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 20px; }
         .bk-full { grid-column: 1 / -1; }
         .bk-form input:focus, .bk-form select:focus { border-color: #F5C200 !important; box-shadow: 0 0 0 3px rgba(245,194,0,0.15); }
-        .bk-form select option { background: #0e1118; color: #f2f0eb; }
+        .bk-form select option { background: #fff; color: #1a1a2e; }
         @media (max-width: 640px) { .bk-grid { grid-template-columns: 1fr; } }
       `}</style>
       <div
@@ -98,17 +97,17 @@ export function BookingFormSection() {
           margin: "0 auto",
           borderRadius: "24px",
           padding: "clamp(28px, 5vw, 44px) clamp(20px, 5vw, 40px)",
-          background: "linear-gradient(145deg, #0e1118, #0a0d15)",
-          border: "1px solid rgba(245,194,0,0.25)",
-          boxShadow: "0 20px 60px rgba(0,0,0,0.35)",
+          background: "#ffffff",
+          border: "1px solid #e8e8e8",
+          boxShadow: "0 4px 24px rgba(0,0,0,0.08)",
           position: "relative",
           overflow: "hidden",
         }}
       >
         <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: "2px", background: "linear-gradient(90deg, transparent, #F5C200, transparent)" }} />
 
-        <h2 style={{ textAlign: "center", fontSize: "clamp(1.5rem, 3.6vw, 2.1rem)", fontWeight: 800, color: "#f2f0eb", margin: "0 0 28px", lineHeight: 1.25 }}>
-          Get a <span style={{ color: "#F5C200" }}>1:1 personalised</span> hair consultation in your city
+        <h2 style={{ textAlign: "center", fontSize: "clamp(1.5rem, 3.6vw, 2.1rem)", fontWeight: 800, color: "#1a1a2e", margin: "0 0 28px", lineHeight: 1.25 }}>
+          Get a <span style={{ color: "#B8920A" }}>1:1 personalised</span> hair consultation in your city
         </h2>
 
         <form className="bk-form" onSubmit={handleSubmit} noValidate>
@@ -125,7 +124,7 @@ export function BookingFormSection() {
                 onChange={(e) => update("name", e.target.value)}
                 style={inputStyle}
               />
-              {errors.name && <p style={{ color: "#f87171", fontSize: "0.8rem", marginTop: "6px" }}>{errors.name}</p>}
+              {errors.name && <p style={{ color: "#dc2626", fontSize: "0.8rem", marginTop: "6px" }}>{errors.name}</p>}
             </div>
 
             <div>
@@ -141,7 +140,7 @@ export function BookingFormSection() {
                 onChange={(e) => update("mobile", e.target.value.replace(/\D/g, "").slice(0, 10))}
                 style={inputStyle}
               />
-              {errors.mobile && <p style={{ color: "#f87171", fontSize: "0.8rem", marginTop: "6px" }}>{errors.mobile}</p>}
+              {errors.mobile && <p style={{ color: "#dc2626", fontSize: "0.8rem", marginTop: "6px" }}>{errors.mobile}</p>}
             </div>
 
             <div>
@@ -151,7 +150,7 @@ export function BookingFormSection() {
                   <option key={c} value={c}>{c}</option>
                 ))}
               </select>
-              {errors.concern && <p style={{ color: "#f87171", fontSize: "0.8rem", marginTop: "6px" }}>{errors.concern}</p>}
+              {errors.concern && <p style={{ color: "#dc2626", fontSize: "0.8rem", marginTop: "6px" }}>{errors.concern}</p>}
             </div>
 
             <div>
@@ -161,7 +160,7 @@ export function BookingFormSection() {
                   <option key={l} value={l}>{l}</option>
                 ))}
               </select>
-              {errors.location && <p style={{ color: "#f87171", fontSize: "0.8rem", marginTop: "6px" }}>{errors.location}</p>}
+              {errors.location && <p style={{ color: "#dc2626", fontSize: "0.8rem", marginTop: "6px" }}>{errors.location}</p>}
             </div>
 
             <div className="bk-full">
@@ -176,12 +175,12 @@ export function BookingFormSection() {
               />
             </div>
 
-            <p className="bk-full" style={{ margin: 0, fontSize: "0.88rem", color: "#bdb8ae" }}>
+            <p className="bk-full" style={{ margin: 0, fontSize: "0.88rem", color: "#555" }}>
               📞 Our team will contact you within 24 hours.
             </p>
 
             {submitError && (
-              <p className="bk-full" role="alert" style={{ margin: 0, fontSize: "0.88rem", color: "#f87171" }}>
+              <p className="bk-full" role="alert" style={{ margin: 0, fontSize: "0.88rem", color: "#dc2626" }}>
                 {submitError}
               </p>
             )}
@@ -204,7 +203,6 @@ export function BookingFormSection() {
                 fontWeight: 700,
                 cursor: submitting ? "wait" : "pointer",
                 opacity: submitting ? 0.75 : 1,
-                boxShadow: "0 0 24px rgba(245,194,0,0.3)",
               }}
             >
               {submitting && <Loader2 size={18} className="animate-spin" />}

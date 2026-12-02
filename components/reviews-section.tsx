@@ -46,8 +46,9 @@ function ReviewCard({ review }: { review: (typeof reviews)[number] }) {
         gap: "14px",
         padding: "24px 22px",
         borderRadius: "18px",
-        background: "linear-gradient(145deg, #0e1118, #0a0d15)",
-        border: "1px solid rgba(245,194,0,0.18)",
+        background: "#ffffff",
+        border: "1px solid #e8e8e8",
+        boxShadow: "0 2px 12px rgba(0,0,0,0.06)",
         height: "100%",
         boxSizing: "border-box",
       }}
@@ -58,7 +59,7 @@ function ReviewCard({ review }: { review: (typeof reviews)[number] }) {
         </span>
         <GoogleIcon />
       </div>
-      <blockquote style={{ margin: 0, flex: 1, fontSize: "0.93rem", lineHeight: 1.75, color: "#bdb8ae" }}>
+      <blockquote style={{ margin: 0, flex: 1, fontSize: "0.93rem", lineHeight: 1.75, color: "#555" }}>
         &ldquo;{review.text}&rdquo;
       </blockquote>
       <figcaption style={{ display: "flex", alignItems: "center", gap: "10px" }}>
@@ -73,14 +74,14 @@ function ReviewCard({ review }: { review: (typeof reviews)[number] }) {
             justifyContent: "center",
             background: "rgba(245,194,0,0.12)",
             border: "1px solid rgba(245,194,0,0.35)",
-            color: "#F5C200",
+            color: "#B8920A",
             fontWeight: 700,
             flexShrink: 0,
           }}
         >
           {review.name.charAt(0)}
         </span>
-        <span style={{ fontWeight: 700, color: "#f2f0eb" }}>{review.name}</span>
+        <span style={{ fontWeight: 700, color: "#1a1a2e" }}>{review.name}</span>
       </figcaption>
     </figure>
   )
@@ -159,21 +160,21 @@ export function ReviewsSection() {
           width: 42px;
           height: 42px;
           border-radius: 999px;
-          border: 1px solid rgba(245,194,0,0.3);
-          background: rgba(14,17,24,0.85);
-          color: #F5C200;
+          border: 1px solid #e0e0e0;
+          background: #ffffff;
+          color: #B8920A;
           font-size: 1.3rem;
           cursor: pointer;
           display: flex;
           align-items: center;
           justify-content: center;
           transition: all 0.2s ease;
-          backdrop-filter: blur(8px);
+          box-shadow: 0 2px 8px rgba(0,0,0,0.08);
           line-height: 1;
         }
         .rv-nav-btn:hover {
-          background: rgba(245,194,0,0.15);
-          border-color: rgba(245,194,0,0.5);
+          background: #fffbeb;
+          border-color: #F5C200;
         }
         @media (max-width: 767px) {
           .rv-carousel-outer { gap: 0; }
@@ -182,11 +183,11 @@ export function ReviewsSection() {
       `}</style>
 
       <div style={{ maxWidth: "1100px", margin: "0 auto" }}>
-        <h2 style={{ fontSize: "clamp(1.7rem, 4vw, 2.4rem)", fontWeight: 800, color: "#f2f0eb", marginBottom: "12px" }}>
+        <h2 style={{ fontSize: "clamp(1.7rem, 4vw, 2.4rem)", fontWeight: 800, color: "#1a1a2e", marginBottom: "12px" }}>
           Read It From Those Who{" "}
-          <span style={{ color: "#F5C200" }}>Regrew Their Confidence</span>
+          <span style={{ color: "#B8920A" }}>Regrew Their Confidence</span>
         </h2>
-        <p style={{ color: "#8a8a8a", margin: "0 auto 36px", lineHeight: 1.7 }}>
+        <p style={{ color: "#666", margin: "0 auto 36px", lineHeight: 1.7 }}>
           Real Google reviews from HairDoc patients
         </p>
 
@@ -240,7 +241,7 @@ export function ReviewsSection() {
               key={i}
               className={`rv-dot${i === current ? " rv-dot--active" : ""}`}
               style={{
-                background: i === current ? "#F5C200" : "rgba(245,194,0,0.2)",
+                background: i === current ? "#F5C200" : "rgba(245,194,0,0.25)",
               }}
               onClick={() => setCurrent(i)}
               aria-label={`Go to slide ${i + 1}`}

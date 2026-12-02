@@ -7,17 +7,97 @@ export const POLICY_LINKS = [
   { href: "/shipping-delivery-policy", label: "Shipping & Delivery Policy" },
 ]
 
+const clinics = [
+  {
+    name: "Thane West",
+    address: "204 JVM Corner Stone, Hari Niwas Circle, Lal Bahadur Shastri Marg, Naupada, Thane West, Thane, Maharashtra 400602",
+    phone: "+91 95031 33603",
+    hours: "9:30 AM – 9:00 PM (Closed Wed)",
+  },
+  {
+    name: "Pune (Shivajinagar)",
+    address: "Sant Tukaram Paduka Chowk, Ferguson College Rd, opp. Dindayal Hospital, Sud Nagar, Shivajinagar, Pune, Maharashtra 411005",
+    phone: "+91 95031 33524",
+    hours: "9:30 AM – 9:00 PM (Closed Wed)",
+  },
+  {
+    name: "Pimpri Chinchwad (Pimple Saudagar)",
+    address: "Shivar Chowk, Rainbow Plaza, 201, Pimple Saudagar, Pune, Maharashtra 411017",
+    phone: "+91 95031 33529",
+    hours: "9:30 AM – 9:00 PM (Closed Wed)",
+  },
+  {
+    name: "Chhatrapati Sambhaji Nagar",
+    address: "1st floor, Varad Ambe Vir Savarkar Chowk, Samarthnagar Rd, Savarkar Chowk, Samarth Nagar, Chhatrapati Sambhajinagar, Maharashtra 431001",
+    phone: "+91 95031 33378",
+    hours: "9:30 AM – 9:00 PM (Closed Wed)",
+  },
+]
+
 export function SiteFooter() {
   return (
     <footer
       style={{
-        background: "#06080e",
-        borderTop: "1px solid rgba(245,194,0,0.18)",
-        color: "#8a8a8a",
-        padding: "36px 24px 28px",
+        background: "#1a1a2e",
+        borderTop: "1px solid rgba(0,0,0,0.06)",
+        color: "#ccc",
       }}
     >
-      <div style={{ maxWidth: "1100px", margin: "0 auto", textAlign: "center" }}>
+      <style>{`
+        .ft-clinics { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+        @media (max-width: 700px) { .ft-clinics { grid-template-columns: 1fr; } }
+      `}</style>
+
+      {/* ── Visit Us ── */}
+      <div style={{ maxWidth: "1150px", margin: "0 auto", padding: "48px 24px 40px" }}>
+        <h2
+          style={{
+            fontSize: "clamp(1.7rem, 4vw, 2.4rem)",
+            fontWeight: 800,
+            color: "#f2f0eb",
+            marginBottom: "28px",
+          }}
+        >
+          Visit <span style={{ color: "#F5C200" }}>Us</span>
+        </h2>
+
+        <div className="ft-clinics">
+          {clinics.map((c) => (
+            <div
+              key={c.name}
+              style={{
+                borderRadius: "14px",
+                border: "1px solid rgba(255,255,255,0.1)",
+                background: "rgba(255,255,255,0.05)",
+                padding: "24px 22px",
+              }}
+            >
+              <h3 style={{ fontSize: "1.05rem", fontWeight: 700, color: "#f2f0eb", marginBottom: "10px" }}>
+                {c.name}
+              </h3>
+              <p style={{ fontSize: "0.88rem", lineHeight: 1.7, color: "#aaa", marginBottom: "14px" }}>
+                {c.address}
+              </p>
+              <p style={{ fontSize: "0.88rem", color: "#ccc", marginBottom: "6px" }}>
+                <span style={{ marginRight: "6px" }}>📞</span>
+                <a href={`tel:${c.phone.replace(/\s/g, "")}`} style={{ color: "#ccc", textDecoration: "none" }}>
+                  {c.phone}
+                </a>
+              </p>
+              <p style={{ fontSize: "0.85rem", color: "#aaa", margin: 0 }}>
+                <span style={{ marginRight: "6px" }}>🕐</span>
+                {c.hours}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* ── Divider ── */}
+      <div style={{ height: "1px", background: "linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent)" }} />
+
+      {/* ── Bottom bar ── */}
+      <div style={{ maxWidth: "1100px", margin: "0 auto", textAlign: "center", padding: "28px 24px" }}>
         <nav
           aria-label="Legal"
           style={{
@@ -33,7 +113,7 @@ export function SiteFooter() {
               key={link.href}
               href={link.href}
               className="transition-colors hover:text-[#F5C200]"
-              style={{ fontSize: "0.88rem", color: "#bdb8ae", textDecoration: "none" }}
+              style={{ fontSize: "0.88rem", color: "#ccc", textDecoration: "none" }}
             >
               {link.label}
             </Link>
@@ -41,11 +121,11 @@ export function SiteFooter() {
         </nav>
 
         <p style={{ fontSize: "0.82rem", lineHeight: 1.7, margin: "0 0 6px" }}>
-          <a href="mailto:info@hairdoc.in" style={{ color: "#bdb8ae" }}>info@hairdoc.in</a>
+          <a href="mailto:info@hairdoc.in" style={{ color: "#ccc" }}>info@hairdoc.in</a>
           {"  ·  "}
-          <a href="tel:+918431117777" style={{ color: "#bdb8ae" }}>+91 84311 17777</a>
+          <a href="tel:+918431117777" style={{ color: "#ccc" }}>+91 84311 17777</a>
         </p>
-        <p style={{ fontSize: "0.78rem", lineHeight: 1.7, margin: 0 }}>
+        <p style={{ fontSize: "0.78rem", lineHeight: 1.7, margin: 0, color: "#999" }}>
           © {new Date().getFullYear()} DR SATESSHS HAIR CLINIC &amp; RESEARCH CENTER PRIVATE LIMITED. All rights reserved.
         </p>
       </div>

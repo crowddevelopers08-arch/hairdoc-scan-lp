@@ -51,7 +51,7 @@ export function HeroSection({ onStartScan }: HeroSectionProps) {
   }
 
   const fieldClass =
-    "h-10 w-full rounded-md border border-border/50 bg-background/50 px-3 text-sm text-foreground outline-none [color-scheme:dark] focus:border-primary focus:ring-2 focus:ring-primary/40"
+    "h-10 w-full rounded-md border border-border bg-background px-3 text-sm text-foreground outline-none focus:border-primary focus:ring-2 focus:ring-primary/40"
 
   return (
     <section
@@ -71,7 +71,6 @@ export function HeroSection({ onStartScan }: HeroSectionProps) {
       {/* ── BACKGROUND ── */}
       <div style={{ position: "absolute", inset: 0, pointerEvents: "none", overflow: "hidden" }}>
 
-        {/* Gradient mesh — two soft amber orbs from opposing corners */}
         <div style={{
           position: "absolute", inset: 0,
           background: `
@@ -80,7 +79,6 @@ export function HeroSection({ onStartScan }: HeroSectionProps) {
           `,
         }} />
 
-        {/* Large grid — 72 px cells, very faint */}
         <div style={{
           position: "absolute", inset: 0,
           backgroundImage: `
@@ -90,19 +88,16 @@ export function HeroSection({ onStartScan }: HeroSectionProps) {
           backgroundSize: "72px 72px",
         }} />
 
-        {/* Center dark vignette — lifts the text off the grid */}
         <div style={{
           position: "absolute", inset: 0,
           background: "radial-gradient(ellipse 70% 60% at 50% 48%, transparent 10%, rgba(8,11,18,0.65) 100%)",
         }} />
 
-        {/* Top accent line — fades in from center */}
         <div style={{
           position: "absolute", top: 0, left: 0, right: 0, height: "2px",
           background: "linear-gradient(90deg, transparent 0%, #F5C200 25%, #F5C200 75%, transparent 100%)",
         }} />
 
-        {/* Bottom fade into next section */}
         <div style={{
           position: "absolute", bottom: 0, left: 0, right: 0, height: "140px",
           background: "linear-gradient(to top, #080b12 0%, transparent 100%)",
@@ -248,7 +243,7 @@ export function HeroSection({ onStartScan }: HeroSectionProps) {
 
       {/* ── FORM DIALOG ── */}
       <Dialog open={showForm} onOpenChange={setShowForm}>
-        <DialogContent className="max-h-[92vh] overflow-y-auto border-primary/20 bg-card/95 backdrop-blur-xl sm:max-w-md">
+        <DialogContent className="max-h-[92vh] overflow-y-auto border-border bg-card backdrop-blur-xl sm:max-w-md">
           <DialogHeader>
             <DialogTitle className="text-center text-2xl font-bold text-foreground">
               Start Your Hair Analysis
@@ -267,7 +262,7 @@ export function HeroSection({ onStartScan }: HeroSectionProps) {
                 placeholder="Enter your full name"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="border-border/50 bg-background/50 focus:border-primary focus:ring-primary"
+                className="border-border bg-secondary focus:border-primary focus:ring-primary"
               />
               {errors.name && <p className="text-sm text-destructive">{errors.name}</p>}
             </div>
@@ -282,7 +277,7 @@ export function HeroSection({ onStartScan }: HeroSectionProps) {
                 placeholder="10-digit mobile number"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value.replace(/\D/g, "").slice(0, 10))}
-                className="border-border/50 bg-background/50 focus:border-primary focus:ring-primary"
+                className="border-border bg-secondary focus:border-primary focus:ring-primary"
               />
               {errors.phone && <p className="text-sm text-destructive">{errors.phone}</p>}
             </div>

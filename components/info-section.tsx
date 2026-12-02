@@ -103,7 +103,7 @@ export function InfoSection({ onStartScan }: InfoSectionProps) {
   const next = () => setActiveIndex((i) => Math.min(patientCases.length - 1, i + 1))
 
   return (
-    <div style={{ background: "#080b12", color: "#f2f0eb" }}>
+    <div style={{ background: "#ffffff", color: "#1a1a2e" }}>
       <style>{`
         .info-section { padding: 60px 16px; }
         .treatments-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
@@ -159,15 +159,16 @@ export function InfoSection({ onStartScan }: InfoSectionProps) {
             transform: translateY(-50%);
             width: 38px; height: 38px;
             border-radius: 50%;
-            border: 1.5px solid rgba(245,194,0,0.5);
-            background: rgba(8,11,18,0.75);
+            border: 1.5px solid #e0e0e0;
+            background: rgba(255,255,255,0.9);
             backdrop-filter: blur(6px);
-            color: #F5C200;
+            color: #B8920A;
             font-size: 20px;
             line-height: 1;
             display: flex; align-items: center; justify-content: center;
             cursor: pointer;
             z-index: 20;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
             transition: background 0.2s, border-color 0.2s;
           }
           .carousel-arrow:disabled {
@@ -188,7 +189,7 @@ export function InfoSection({ onStartScan }: InfoSectionProps) {
       `}</style>
 
       {/* TOP DIVIDER */}
-      <div style={{ height: "1px", background: "linear-gradient(90deg, transparent, rgba(245,194,0,0.4), transparent)" }} />
+      <div style={{ height: "1px", background: "linear-gradient(90deg, transparent, rgba(0,0,0,0.06), transparent)" }} />
 
       {/* ─────────────────────────────────────────
           SECTION 2 – REAL PATIENTS, REAL STORIES
@@ -207,20 +208,14 @@ export function InfoSection({ onStartScan }: InfoSectionProps) {
             }}
           >
             Real Patients{" "}
-            <span
-              style={{
-                background: "linear-gradient(90deg, #F5C200, #FFE566)",
-                WebkitBackgroundClip: "text",
-                WebkitTextFillColor: "transparent",
-              }}
-            >
+            <span style={{ color: "#B8920A" }}>
               Real Stories
             </span>
           </h2>
           <p
             style={{
               fontSize: "1rem",
-              color: "#8a8a8a",
+              color: "#666",
               lineHeight: 1.75,
               maxWidth: "580px",
               margin: "0 auto 40px",
@@ -298,11 +293,13 @@ export function InfoSection({ onStartScan }: InfoSectionProps) {
         </div>
       </section>
 
-      <div style={{ height: "1px", background: "linear-gradient(90deg, transparent, rgba(245,194,0,0.2), transparent)" }} />
+      <div style={{ height: "1px", background: "linear-gradient(90deg, transparent, rgba(0,0,0,0.06), transparent)" }} />
 
-      <RootCausesSection />
+      <div style={{ background: "#f9f8f4" }}>
+        <RootCausesSection />
+      </div>
 
-      <div style={{ height: "1px", background: "linear-gradient(90deg, transparent, rgba(245,194,0,0.2), transparent)" }} />
+      <div style={{ height: "1px", background: "linear-gradient(90deg, transparent, rgba(0,0,0,0.06), transparent)" }} />
 
       {/* ─────────────────────────────────────────
           SECTION 3 – TREATMENTS
@@ -321,17 +318,11 @@ export function InfoSection({ onStartScan }: InfoSectionProps) {
               }}
             >
               Personalized Treatments After{" "}
-              <span
-                style={{
-                  background: "linear-gradient(90deg, #F5C200, #FFE566)",
-                  WebkitBackgroundClip: "text",
-                  WebkitTextFillColor: "transparent",
-                }}
-              >
+              <span style={{ color: "#B8920A" }}>
                 Root-Cause Analysis
               </span>
             </h2>
-            <p style={{ fontSize: "1rem", lineHeight: 1.8, color: "#8a8a8a", maxWidth: "680px", margin: "0 auto" }}>
+            <p style={{ fontSize: "1rem", lineHeight: 1.8, color: "#666", maxWidth: "680px", margin: "0 auto" }}>
               After your hair test, HairDoc recommends a treatment plan based on your scalp condition,
               hair loss stage, root strength, and internal triggers.
             </p>
@@ -343,12 +334,13 @@ export function InfoSection({ onStartScan }: InfoSectionProps) {
               <div
                 key={item.title}
                 style={{
-                  background: "linear-gradient(145deg, #0e1118, #0a0d15)",
-                  border: "1px solid rgba(245,194,0,0.22)",
+                  background: "#ffffff",
+                  border: "1px solid #e8e8e8",
                   borderRadius: "20px",
                   padding: "36px 32px",
                   position: "relative",
                   overflow: "hidden",
+                  boxShadow: "0 2px 12px rgba(0,0,0,0.05)",
                 }}
               >
                 <div
@@ -357,13 +349,13 @@ export function InfoSection({ onStartScan }: InfoSectionProps) {
                     background: "linear-gradient(90deg, transparent, #F5C200, transparent)",
                   }}
                 />
-                <h3 style={{ fontSize: "1.15rem", fontWeight: 700, marginBottom: "12px", color: "#F5C200" }}>
+                <h3 style={{ fontSize: "1.15rem", fontWeight: 700, marginBottom: "12px", color: "#B8920A" }}>
                   {item.title}
                 </h3>
-                <p style={{ fontSize: "0.93rem", lineHeight: 1.75, color: "#8a8a8a", marginBottom: "16px" }}>
+                <p style={{ fontSize: "0.93rem", lineHeight: 1.75, color: "#555", marginBottom: "16px" }}>
                   {item.desc}
                 </p>
-                <p style={{ fontSize: "0.82rem", color: "rgba(245,194,0,0.75)", fontWeight: 600 }}>
+                <p style={{ fontSize: "0.82rem", color: "#B8920A", fontWeight: 600 }}>
                   Best suited for: {item.suited}
                 </p>
               </div>
@@ -377,12 +369,12 @@ export function InfoSection({ onStartScan }: InfoSectionProps) {
         </div>
       </section>
 
-      <div style={{ height: "1px", background: "linear-gradient(90deg, transparent, rgba(245,194,0,0.2), transparent)" }} />
+      <div style={{ height: "1px", background: "linear-gradient(90deg, transparent, rgba(0,0,0,0.06), transparent)" }} />
 
       {/* ─────────────────────────────────────────
           SECTION 6 – THE HAIRDOC JOURNEY
       ───────────────────────────────────────── */}
-      <section className="info-section" style={{ position: "relative" }}>
+      <section className="info-section" style={{ position: "relative", background: "#f9f8f4" }}>
         <div style={{ maxWidth: "1100px", margin: "0 auto" }}>
 
           {/* Heading */}
@@ -404,12 +396,13 @@ export function InfoSection({ onStartScan }: InfoSectionProps) {
               <div
                 key={item.step}
                 style={{
-                  background: "linear-gradient(145deg, #0e1118, #0a0d15)",
-                  border: "1px solid rgba(245,194,0,0.22)",
+                  background: "#ffffff",
+                  border: "1px solid #e8e8e8",
                   borderRadius: "20px",
                   padding: "36px 32px",
                   position: "relative",
                   overflow: "hidden",
+                  boxShadow: "0 2px 12px rgba(0,0,0,0.05)",
                 }}
               >
                 <div
@@ -423,7 +416,7 @@ export function InfoSection({ onStartScan }: InfoSectionProps) {
                   style={{
                     position: "absolute", top: 16, right: 20,
                     fontSize: "56px", fontWeight: 900,
-                    color: "rgba(245,194,0,0.07)", lineHeight: 1, userSelect: "none",
+                    color: "rgba(245,194,0,0.1)", lineHeight: 1, userSelect: "none",
                   }}
                 >
                   {i + 1}
@@ -434,7 +427,7 @@ export function InfoSection({ onStartScan }: InfoSectionProps) {
                   <span
                     style={{
                       fontSize: "11px", fontWeight: 700, letterSpacing: "0.18em",
-                      textTransform: "uppercase", color: "#F5C200",
+                      textTransform: "uppercase", color: "#B8920A",
                       background: "rgba(245,194,0,0.08)",
                       border: "1px solid rgba(245,194,0,0.25)",
                       borderRadius: "999px", padding: "3px 12px",
@@ -444,13 +437,13 @@ export function InfoSection({ onStartScan }: InfoSectionProps) {
                   </span>
                 </div>
 
-                <h3 style={{ fontSize: "1.1rem", fontWeight: 700, marginBottom: "12px", color: "#f2f0eb" }}>
+                <h3 style={{ fontSize: "1.1rem", fontWeight: 700, marginBottom: "12px", color: "#1a1a2e" }}>
                   {item.title}
                 </h3>
-                <p style={{ fontSize: "0.93rem", lineHeight: 1.75, color: "#8a8a8a", marginBottom: "16px" }}>
+                <p style={{ fontSize: "0.93rem", lineHeight: 1.75, color: "#555", marginBottom: "16px" }}>
                   {item.desc}
                 </p>
-                <p style={{ fontSize: "0.82rem", color: "rgba(245,194,0,0.75)", fontWeight: 600 }}>
+                <p style={{ fontSize: "0.82rem", color: "#B8920A", fontWeight: 600 }}>
                   {item.tag}
                 </p>
               </div>
@@ -460,7 +453,7 @@ export function InfoSection({ onStartScan }: InfoSectionProps) {
       </section>
 
       {/* BOTTOM DIVIDER */}
-      <div style={{ height: "1px", background: "linear-gradient(90deg, transparent, rgba(245,194,0,0.4), transparent)" }} />
+      <div style={{ height: "1px", background: "linear-gradient(90deg, transparent, rgba(0,0,0,0.06), transparent)" }} />
     </div>
   )
 }

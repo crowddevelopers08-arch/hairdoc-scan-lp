@@ -2,14 +2,14 @@
 
 export function HolisticPlanSection() {
   return (
-    <div style={{ background: "#080b12", color: "#f2f0eb" }}>
-      <div style={{ height: "1px", background: "linear-gradient(90deg, transparent, rgba(245,194,0,0.2), transparent)" }} />
+    <div style={{ background: "#f9f8f4", color: "#1a1a2e" }}>
+      <div style={{ height: "1px", background: "linear-gradient(90deg, transparent, rgba(0,0,0,0.06), transparent)" }} />
       <section className="info-section" style={{ textAlign: "center", padding: "60px 16px" }}>
         <div style={{ maxWidth: "860px", margin: "0 auto" }}>
           <p
             style={{
               fontSize: "11px", fontWeight: 700, letterSpacing: "0.22em",
-              textTransform: "uppercase", color: "#F5C200", marginBottom: "16px",
+              textTransform: "uppercase", color: "#B8920A", marginBottom: "16px",
             }}
           >
             HAIRDOC&apos;S HOLISTIC PLAN FOR HAIR ISSUES
@@ -27,7 +27,7 @@ export function HolisticPlanSection() {
           </h2>
           <p
             style={{
-              fontSize: "1rem", fontWeight: 700, color: "#F5C200",
+              fontSize: "1rem", fontWeight: 700, color: "#B8920A",
               marginBottom: "24px", letterSpacing: "0.08em",
             }}
           >
@@ -35,7 +35,7 @@ export function HolisticPlanSection() {
           </p>
           <p
             style={{
-              fontSize: "1rem", lineHeight: 1.8, color: "#8a8a8a",
+              fontSize: "1rem", lineHeight: 1.8, color: "#666",
               maxWidth: "680px", margin: "0 auto 36px",
             }}
           >
@@ -65,7 +65,7 @@ export function HolisticPlanSection() {
           </button>
         </div>
       </section>
-      <div style={{ height: "1px", background: "linear-gradient(90deg, transparent, rgba(245,194,0,0.2), transparent)" }} />
+      <div style={{ height: "1px", background: "linear-gradient(90deg, transparent, rgba(0,0,0,0.06), transparent)" }} />
     </div>
   )
 }
