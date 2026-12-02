@@ -1,0 +1,71 @@
+"use client"
+
+export function HolisticPlanSection() {
+  return (
+    <div style={{ background: "#080b12", color: "#f2f0eb" }}>
+      <div style={{ height: "1px", background: "linear-gradient(90deg, transparent, rgba(245,194,0,0.2), transparent)" }} />
+      <section className="info-section" style={{ textAlign: "center", padding: "60px 16px" }}>
+        <div style={{ maxWidth: "860px", margin: "0 auto" }}>
+          <p
+            style={{
+              fontSize: "11px", fontWeight: 700, letterSpacing: "0.22em",
+              textTransform: "uppercase", color: "#F5C200", marginBottom: "16px",
+            }}
+          >
+            HAIRDOC&apos;S HOLISTIC PLAN FOR HAIR ISSUES
+          </p>
+          <h2
+            style={{
+              fontSize: "clamp(2rem, 5vw, 3.2rem)",
+              fontWeight: 800,
+              lineHeight: 1.2,
+              marginBottom: "16px",
+              letterSpacing: "-0.02em",
+            }}
+          >
+            The Root-Cause Way
+          </h2>
+          <p
+            style={{
+              fontSize: "1rem", fontWeight: 700, color: "#F5C200",
+              marginBottom: "24px", letterSpacing: "0.08em",
+            }}
+          >
+            HOMEOPATHY + HAIR SCIENCE + SCALP ANALYSIS
+          </p>
+          <p
+            style={{
+              fontSize: "1rem", lineHeight: 1.8, color: "#8a8a8a",
+              maxWidth: "680px", margin: "0 auto 36px",
+            }}
+          >
+            HairDoc combines advanced hair science, homeopathic care, and detailed scalp analysis to create
+            personalized treatment plans that focus on the true root cause of hair loss — not just the
+            visible symptoms.
+          </p>
+          <button
+            onClick={() => document.getElementById("book")?.scrollIntoView({ behavior: "smooth" })}
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              background: "#F5C200",
+              color: "#080b12",
+              border: "none",
+              borderRadius: "10px",
+              padding: "14px 36px",
+              fontSize: "1rem",
+              fontWeight: 700,
+              cursor: "pointer",
+              transition: "opacity 0.15s",
+            }}
+            onMouseEnter={(e) => { (e.currentTarget as HTMLButtonElement).style.opacity = "0.82" }}
+            onMouseLeave={(e) => { (e.currentTarget as HTMLButtonElement).style.opacity = "1" }}
+          >
+            Get a 1:1 personalised hair consultation
+          </button>
+        </div>
+      </section>
+      <div style={{ height: "1px", background: "linear-gradient(90deg, transparent, rgba(245,194,0,0.2), transparent)" }} />
+    </div>
+  )
+}

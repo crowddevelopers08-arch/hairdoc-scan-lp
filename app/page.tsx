@@ -11,6 +11,7 @@ import { SiteFooter } from "@/components/site-footer"
 import { RootCausesSection } from "@/components/root-causes-section"
 import { ReviewsSection } from "@/components/reviews-section"
 import { BookingFormSection } from "@/components/booking-form-section"
+import { HolisticPlanSection } from "@/components/holistic-plan-section"
 
 const ResultsView = dynamic(
   () => import("@/components/results-view").then((m) => m.ResultsView),
@@ -75,9 +76,9 @@ export default function Home() {
     <main className="min-h-screen bg-background">
       <HeroSection onStartScan={handleStartScanFromHero} />
       <InfoSection onStartScan={handleStartScan} />
-      <RootCausesSection />
       <ReviewsSection />
       <BookingFormSection />
+      <HolisticPlanSection />
       <SiteFooter />
 
       <CameraModal

@@ -2,6 +2,7 @@
 
 import { useState } from "react"
 import { BeforeAfterSlider } from "@/components/before-after-slider"
+import { RootCausesSection } from "@/components/root-causes-section"
 
 interface InfoSectionProps {
   onStartScan: () => void
@@ -52,7 +53,7 @@ const journeySteps = [
   {
     step: "STEP 1",
     tag: "Takes 2–4 mins",
-    title: "Take The Hair Test",
+    title: "Get a 1:1 personalised hair consultation",
     desc: "A quick assessment to understand your hair loss pattern, scalp condition, lifestyle triggers, and concern history.",
   },
   {
@@ -90,7 +91,7 @@ function CtaButton({ onClick }: { onClick: () => void }) {
       onMouseEnter={(e) => { (e.currentTarget as HTMLButtonElement).style.opacity = "0.82" }}
       onMouseLeave={(e) => { (e.currentTarget as HTMLButtonElement).style.opacity = "1" }}
     >
-      Take The Hair Test
+      Get a 1:1 personalised hair consultation
     </button>
   )
 }
@@ -299,6 +300,10 @@ export function InfoSection({ onStartScan }: InfoSectionProps) {
 
       <div style={{ height: "1px", background: "linear-gradient(90deg, transparent, rgba(245,194,0,0.2), transparent)" }} />
 
+      <RootCausesSection />
+
+      <div style={{ height: "1px", background: "linear-gradient(90deg, transparent, rgba(245,194,0,0.2), transparent)" }} />
+
       {/* ─────────────────────────────────────────
           SECTION 3 – TREATMENTS
       ───────────────────────────────────────── */}
@@ -369,57 +374,6 @@ export function InfoSection({ onStartScan }: InfoSectionProps) {
           <div style={{ textAlign: "center", marginTop: "48px" }}>
             <CtaButton onClick={onStartScan} />
           </div>
-        </div>
-      </section>
-
-      <div style={{ height: "1px", background: "linear-gradient(90deg, transparent, rgba(245,194,0,0.2), transparent)" }} />
-
-      {/* ─────────────────────────────────────────
-          SECTION 4 – HOLISTIC PLAN
-      ───────────────────────────────────────── */}
-      <section
-        className="info-section"
-        style={{ textAlign: "center" }}
-      >
-        <div style={{ maxWidth: "860px", margin: "0 auto" }}>
-          <p
-            style={{
-              fontSize: "11px", fontWeight: 700, letterSpacing: "0.22em",
-              textTransform: "uppercase", color: "#F5C200", marginBottom: "16px",
-            }}
-          >
-            HAIRDOC&apos;S HOLISTIC PLAN FOR HAIR ISSUES
-          </p>
-          <h2
-            style={{
-              fontSize: "clamp(2rem, 5vw, 3.2rem)",
-              fontWeight: 800,
-              lineHeight: 1.2,
-              marginBottom: "16px",
-              letterSpacing: "-0.02em",
-            }}
-          >
-            The Root-Cause Way
-          </h2>
-          <p
-            style={{
-              fontSize: "1rem", fontWeight: 700, color: "#F5C200",
-              marginBottom: "24px", letterSpacing: "0.08em",
-            }}
-          >
-            HOMEOPATHY + HAIR SCIENCE + SCALP ANALYSIS
-          </p>
-          <p
-            style={{
-              fontSize: "1rem", lineHeight: 1.8, color: "#8a8a8a",
-              maxWidth: "680px", margin: "0 auto 36px",
-            }}
-          >
-            HairDoc combines advanced hair science, homeopathic care, and detailed scalp analysis to create
-            personalized treatment plans that focus on the true root cause of hair loss — not just the
-            visible symptoms.
-          </p>
-          <CtaButton onClick={onStartScan} />
         </div>
       </section>
 

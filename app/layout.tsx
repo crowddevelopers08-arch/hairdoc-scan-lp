@@ -11,7 +11,7 @@ const outfit = Outfit({
 
 export const metadata: Metadata = {
   title: 'HairDoc – Trichology Expert | Root-Cause Hair Loss Analysis',
-  description: 'Trust a system refined over 35+ years to uncover the true root cause of your hair loss. 93% verified result rate. Take the Hair Test today.',
+  description: 'Trust a system refined over 35+ years to uncover the true root cause of your hair loss. 93% verified result rate. Get a 1:1 personalised hair consultation today.',
   generator: 'v0.app',
   icons: {
     icon: '/Hair-Doc-logo.png',

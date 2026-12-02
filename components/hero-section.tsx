@@ -200,7 +200,7 @@ export function HeroSection({ onStartScan }: HeroSectionProps) {
           onMouseEnter={(e) => { (e.currentTarget as HTMLButtonElement).style.opacity = "0.82" }}
           onMouseLeave={(e) => { (e.currentTarget as HTMLButtonElement).style.opacity = "1" }}
         >
-          Take The Hair Test
+          Get a 1:1 personalised hair consultation
         </button>
 
         {/* Stats panel */}
