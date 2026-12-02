@@ -78,7 +78,7 @@ function CtaButton({ onClick }: { onClick: () => void }) {
       style={{
         display: "inline-flex",
         alignItems: "center",
-        background: "#F5C200",
+        background: "#FFD700",
         color: "#080b12",
         border: "none",
         borderRadius: "10px",
@@ -103,7 +103,7 @@ export function InfoSection({ onStartScan }: InfoSectionProps) {
   const next = () => setActiveIndex((i) => Math.min(patientCases.length - 1, i + 1))
 
   return (
-    <div style={{ background: "#ffffff", color: "#1a1a2e" }}>
+    <div style={{ background: "#FFFBF2", color: "#111" }}>
       <style>{`
         .info-section { padding: 60px 16px; }
         .treatments-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
@@ -148,7 +148,7 @@ export function InfoSection({ onStartScan }: InfoSectionProps) {
             transition: background 0.25s, transform 0.25s;
           }
           .carousel-dot.active {
-            background: #F5C200;
+            background: #FFD700;
             transform: scale(1.35);
           }
 
@@ -194,7 +194,7 @@ export function InfoSection({ onStartScan }: InfoSectionProps) {
       {/* ─────────────────────────────────────────
           SECTION 2 – REAL PATIENTS, REAL STORIES
       ───────────────────────────────────────── */}
-      <section className="info-section" style={{ textAlign: "center" }}>
+      <section className="info-section" style={{ textAlign: "center", background: "#ffffff" }}>
         <div style={{ maxWidth: "1100px", margin: "0 auto" }}>
 
           {/* Heading */}
@@ -208,7 +208,7 @@ export function InfoSection({ onStartScan }: InfoSectionProps) {
             }}
           >
             Real Patients{" "}
-            <span style={{ color: "#B8920A" }}>
+            <span style={{ color: "#FFD700" }}>
               Real Stories
             </span>
           </h2>
@@ -295,7 +295,7 @@ export function InfoSection({ onStartScan }: InfoSectionProps) {
 
       <div style={{ height: "1px", background: "linear-gradient(90deg, transparent, rgba(0,0,0,0.06), transparent)" }} />
 
-      <div style={{ background: "#f9f8f4" }}>
+      <div style={{ background: "rgba(255,235,142,0.48)" }}>
         <RootCausesSection />
       </div>
 
@@ -304,7 +304,7 @@ export function InfoSection({ onStartScan }: InfoSectionProps) {
       {/* ─────────────────────────────────────────
           SECTION 3 – TREATMENTS
       ───────────────────────────────────────── */}
-      <section className="info-section" style={{ position: "relative" }}>
+      <section className="info-section" style={{ position: "relative", background: "rgba(255,235,142,0.48)" }}>
         <div style={{ maxWidth: "1100px", margin: "0 auto" }}>
 
           {/* Heading */}
@@ -318,7 +318,7 @@ export function InfoSection({ onStartScan }: InfoSectionProps) {
               }}
             >
               Personalized Treatments After{" "}
-              <span style={{ color: "#B8920A" }}>
+              <span style={{ color: "#FFD700" }}>
                 Root-Cause Analysis
               </span>
             </h2>
@@ -346,16 +346,16 @@ export function InfoSection({ onStartScan }: InfoSectionProps) {
                 <div
                   style={{
                     position: "absolute", top: 0, left: 0, right: 0, height: "2px",
-                    background: "linear-gradient(90deg, transparent, #F5C200, transparent)",
+                    background: "linear-gradient(90deg, transparent, #FFD700, transparent)",
                   }}
                 />
-                <h3 style={{ fontSize: "1.15rem", fontWeight: 700, marginBottom: "12px", color: "#B8920A" }}>
+                <h3 style={{ fontSize: "1.15rem", fontWeight: 700, marginBottom: "12px", color: "#222" }}>
                   {item.title}
                 </h3>
                 <p style={{ fontSize: "0.93rem", lineHeight: 1.75, color: "#555", marginBottom: "16px" }}>
                   {item.desc}
                 </p>
-                <p style={{ fontSize: "0.82rem", color: "#B8920A", fontWeight: 600 }}>
+                <p style={{ fontSize: "0.82rem", color: "#777", fontWeight: 600 }}>
                   Best suited for: {item.suited}
                 </p>
               </div>
@@ -374,7 +374,7 @@ export function InfoSection({ onStartScan }: InfoSectionProps) {
       {/* ─────────────────────────────────────────
           SECTION 6 – THE HAIRDOC JOURNEY
       ───────────────────────────────────────── */}
-      <section className="info-section" style={{ position: "relative", background: "#f9f8f4" }}>
+      <section className="info-section" style={{ position: "relative", background: "rgba(255,235,142,0.48)" }}>
         <div style={{ maxWidth: "1100px", margin: "0 auto" }}>
 
           {/* Heading */}
@@ -408,7 +408,7 @@ export function InfoSection({ onStartScan }: InfoSectionProps) {
                 <div
                   style={{
                     position: "absolute", top: 0, left: 0, right: 0, height: "2px",
-                    background: "linear-gradient(90deg, transparent, #F5C200, transparent)",
+                    background: "linear-gradient(90deg, transparent, #FFD700, transparent)",
                   }}
                 />
                 {/* Watermark number */}
@@ -427,9 +427,9 @@ export function InfoSection({ onStartScan }: InfoSectionProps) {
                   <span
                     style={{
                       fontSize: "11px", fontWeight: 700, letterSpacing: "0.18em",
-                      textTransform: "uppercase", color: "#B8920A",
-                      background: "rgba(245,194,0,0.08)",
-                      border: "1px solid rgba(245,194,0,0.25)",
+                      textTransform: "uppercase", color: "#FFD700",
+                      background: "rgba(255,215,0,0.1)",
+                      border: "1px solid rgba(255,215,0,0.3)",
                       borderRadius: "999px", padding: "3px 12px",
                     }}
                   >
@@ -437,13 +437,13 @@ export function InfoSection({ onStartScan }: InfoSectionProps) {
                   </span>
                 </div>
 
-                <h3 style={{ fontSize: "1.1rem", fontWeight: 700, marginBottom: "12px", color: "#1a1a2e" }}>
+                <h3 style={{ fontSize: "1.1rem", fontWeight: 700, marginBottom: "12px", color: "#222" }}>
                   {item.title}
                 </h3>
                 <p style={{ fontSize: "0.93rem", lineHeight: 1.75, color: "#555", marginBottom: "16px" }}>
                   {item.desc}
                 </p>
-                <p style={{ fontSize: "0.82rem", color: "#B8920A", fontWeight: 600 }}>
+                <p style={{ fontSize: "0.82rem", color: "#777", fontWeight: 600 }}>
                   {item.tag}
                 </p>
               </div>

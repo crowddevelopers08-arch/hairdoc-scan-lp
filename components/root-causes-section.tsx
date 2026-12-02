@@ -51,9 +51,9 @@ export function RootCausesSection() {
         }
       `}</style>
       <div style={{ maxWidth: "1100px", margin: "0 auto" }}>
-        <h2 style={{ fontSize: "clamp(1.7rem, 4vw, 2.4rem)", fontWeight: 800, color: "#1a1a2e", marginBottom: "12px" }}>
+        <h2 style={{ fontSize: "clamp(1.7rem, 4vw, 2.4rem)", fontWeight: 800, color: "#111", marginBottom: "12px" }}>
           Multiple Root Causes of{" "}
-          <span style={{ color: "#B8920A" }}>Hair Loss</span>
+          <span style={{ color: "#FFD700" }}>Hair Loss</span>
         </h2>
         <p style={{ color: "#666", maxWidth: "560px", margin: "0 auto 36px", lineHeight: 1.7 }}>
           Hair loss rarely has a single cause. Finding yours is the first step to treating it.
@@ -90,7 +90,7 @@ export function RootCausesSection() {
           style={{
             display: "inline-block",
             marginTop: "36px",
-            background: "#F5C200",
+            background: "#FFD700",
             color: "#080b12",
             borderRadius: "10px",
             padding: "14px 40px",

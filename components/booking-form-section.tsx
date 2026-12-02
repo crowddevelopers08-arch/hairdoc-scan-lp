@@ -14,7 +14,7 @@ const inputStyle: React.CSSProperties = {
   borderRadius: "10px",
   border: "1px solid #ddd",
   background: "#f9f9f9",
-  color: "#1a1a2e",
+  color: "#111",
   padding: "0 14px",
   fontSize: "0.95rem",
   outline: "none",
@@ -24,7 +24,7 @@ const labelStyle: React.CSSProperties = {
   display: "block",
   fontSize: "0.85rem",
   fontWeight: 600,
-  color: "#1a1a2e",
+  color: "#111",
   marginBottom: "8px",
 }
 
@@ -83,11 +83,11 @@ export function BookingFormSection() {
   }
 
   return (
-    <section id="book" className="info-section" style={{ scrollMarginTop: "16px", background: "#f9f8f4" }}>
+    <section id="book" className="info-section" style={{ scrollMarginTop: "16px", background: "rgba(255,235,142,0.74)" }}>
       <style>{`
         .bk-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 20px; }
         .bk-full { grid-column: 1 / -1; }
-        .bk-form input:focus, .bk-form select:focus { border-color: #F5C200 !important; box-shadow: 0 0 0 3px rgba(245,194,0,0.15); }
+        .bk-form input:focus, .bk-form select:focus { border-color: #FFD700 !important; box-shadow: 0 0 0 3px rgba(245,194,0,0.15); }
         .bk-form select option { background: #fff; color: #1a1a2e; }
         @media (max-width: 640px) { .bk-grid { grid-template-columns: 1fr; } }
       `}</style>
@@ -104,10 +104,10 @@ export function BookingFormSection() {
           overflow: "hidden",
         }}
       >
-        <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: "2px", background: "linear-gradient(90deg, transparent, #F5C200, transparent)" }} />
+        <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: "2px", background: "linear-gradient(90deg, transparent, #FFD700, transparent)" }} />
 
-        <h2 style={{ textAlign: "center", fontSize: "clamp(1.5rem, 3.6vw, 2.1rem)", fontWeight: 800, color: "#1a1a2e", margin: "0 0 28px", lineHeight: 1.25 }}>
-          Get a <span style={{ color: "#B8920A" }}>1:1 personalised</span> hair consultation in your city
+        <h2 style={{ textAlign: "center", fontSize: "clamp(1.5rem, 3.6vw, 2.1rem)", fontWeight: 800, color: "#111", margin: "0 0 28px", lineHeight: 1.25 }}>
+          Get a <span style={{ color: "#FFD700" }}>1:1 personalised</span> hair consultation in your city
         </h2>
 
         <form className="bk-form" onSubmit={handleSubmit} noValidate>
@@ -195,7 +195,7 @@ export function BookingFormSection() {
                 alignItems: "center",
                 justifyContent: "center",
                 gap: "8px",
-                background: "#F5C200",
+                background: "#FFD700",
                 color: "#080b12",
                 border: "none",
                 borderRadius: "10px",

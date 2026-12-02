@@ -2,14 +2,14 @@
 
 export function HolisticPlanSection() {
   return (
-    <div style={{ background: "#f9f8f4", color: "#1a1a2e" }}>
+    <div style={{ background: "#ffffff", color: "#111" }}>
       <div style={{ height: "1px", background: "linear-gradient(90deg, transparent, rgba(0,0,0,0.06), transparent)" }} />
       <section className="info-section" style={{ textAlign: "center", padding: "60px 16px" }}>
         <div style={{ maxWidth: "860px", margin: "0 auto" }}>
           <p
             style={{
               fontSize: "11px", fontWeight: 700, letterSpacing: "0.22em",
-              textTransform: "uppercase", color: "#B8920A", marginBottom: "16px",
+              textTransform: "uppercase", color: "#FFD700", marginBottom: "16px",
             }}
           >
             HAIRDOC&apos;S HOLISTIC PLAN FOR HAIR ISSUES
@@ -27,7 +27,7 @@ export function HolisticPlanSection() {
           </h2>
           <p
             style={{
-              fontSize: "1rem", fontWeight: 700, color: "#B8920A",
+              fontSize: "1rem", fontWeight: 700, color: "#FFD700",
               marginBottom: "24px", letterSpacing: "0.08em",
             }}
           >
@@ -48,7 +48,7 @@ export function HolisticPlanSection() {
             style={{
               display: "inline-flex",
               alignItems: "center",
-              background: "#F5C200",
+              background: "#FFD700",
               color: "#080b12",
               border: "none",
               borderRadius: "10px",

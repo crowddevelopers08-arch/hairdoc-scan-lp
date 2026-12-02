@@ -54,7 +54,7 @@ function ReviewCard({ review }: { review: (typeof reviews)[number] }) {
       }}
     >
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-        <span aria-label="5 out of 5 stars" style={{ color: "#F5C200", fontSize: "1.1rem", letterSpacing: "2px" }}>
+        <span aria-label="5 out of 5 stars" style={{ color: "#FFD700", fontSize: "1.1rem", letterSpacing: "2px" }}>
           ★★★★★
         </span>
         <GoogleIcon />
@@ -74,14 +74,14 @@ function ReviewCard({ review }: { review: (typeof reviews)[number] }) {
             justifyContent: "center",
             background: "rgba(245,194,0,0.12)",
             border: "1px solid rgba(245,194,0,0.35)",
-            color: "#B8920A",
+            color: "#FFD700",
             fontWeight: 700,
             flexShrink: 0,
           }}
         >
           {review.name.charAt(0)}
         </span>
-        <span style={{ fontWeight: 700, color: "#1a1a2e" }}>{review.name}</span>
+        <span style={{ fontWeight: 700, color: "#111" }}>{review.name}</span>
       </figcaption>
     </figure>
   )
@@ -115,7 +115,7 @@ export function ReviewsSection() {
   }, [paused, next])
 
   return (
-    <section className="info-section" style={{ textAlign: "center" }}>
+    <section className="info-section" style={{ textAlign: "center", background: "#ffffff" }}>
       <style>{`
         .rv-carousel-outer {
           display: flex;
@@ -153,7 +153,7 @@ export function ReviewsSection() {
         }
         .rv-dot--active {
           width: 28px;
-          background: #F5C200 !important;
+          background: #FFD700 !important;
         }
         .rv-nav-btn {
           flex-shrink: 0;
@@ -174,7 +174,7 @@ export function ReviewsSection() {
         }
         .rv-nav-btn:hover {
           background: #fffbeb;
-          border-color: #F5C200;
+          border-color: #FFD700;
         }
         @media (max-width: 767px) {
           .rv-carousel-outer { gap: 0; }
@@ -183,9 +183,9 @@ export function ReviewsSection() {
       `}</style>
 
       <div style={{ maxWidth: "1100px", margin: "0 auto" }}>
-        <h2 style={{ fontSize: "clamp(1.7rem, 4vw, 2.4rem)", fontWeight: 800, color: "#1a1a2e", marginBottom: "12px" }}>
+        <h2 style={{ fontSize: "clamp(1.7rem, 4vw, 2.4rem)", fontWeight: 800, color: "#111", marginBottom: "12px" }}>
           Read It From Those Who{" "}
-          <span style={{ color: "#B8920A" }}>Regrew Their Confidence</span>
+          <span style={{ color: "#FFD700" }}>Regrew Their Confidence</span>
         </h2>
         <p style={{ color: "#666", margin: "0 auto 36px", lineHeight: 1.7 }}>
           Real Google reviews from HairDoc patients
@@ -241,7 +241,7 @@ export function ReviewsSection() {
               key={i}
               className={`rv-dot${i === current ? " rv-dot--active" : ""}`}
               style={{
-                background: i === current ? "#F5C200" : "rgba(245,194,0,0.25)",
+                background: i === current ? "#FFD700" : "rgba(245,194,0,0.25)",
               }}
               onClick={() => setCurrent(i)}
               aria-label={`Go to slide ${i + 1}`}

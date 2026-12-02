@@ -63,7 +63,7 @@ export function HeroSection({ onStartScan }: HeroSectionProps) {
         alignItems: "center",
         justifyContent: "center",
         overflow: "hidden",
-        background: "#080b12",
+        background: "#FFCD2A",
         padding: "20px 20px",
       }}
     >
@@ -74,33 +74,14 @@ export function HeroSection({ onStartScan }: HeroSectionProps) {
         <div style={{
           position: "absolute", inset: 0,
           background: `
-            radial-gradient(ellipse 80% 60% at -5% -10%, rgba(245,194,0,0.14) 0%, transparent 55%),
-            radial-gradient(ellipse 60% 45% at 108% 108%, rgba(245,194,0,0.09) 0%, transparent 50%)
+            radial-gradient(ellipse 80% 60% at -5% -10%, rgba(255,255,255,0.15) 0%, transparent 55%),
+            radial-gradient(ellipse 60% 45% at 108% 108%, rgba(255,255,255,0.1) 0%, transparent 50%)
           `,
         }} />
 
         <div style={{
-          position: "absolute", inset: 0,
-          backgroundImage: `
-            linear-gradient(rgba(245,194,0,0.045) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(245,194,0,0.045) 1px, transparent 1px)
-          `,
-          backgroundSize: "72px 72px",
-        }} />
-
-        <div style={{
-          position: "absolute", inset: 0,
-          background: "radial-gradient(ellipse 70% 60% at 50% 48%, transparent 10%, rgba(8,11,18,0.65) 100%)",
-        }} />
-
-        <div style={{
-          position: "absolute", top: 0, left: 0, right: 0, height: "2px",
-          background: "linear-gradient(90deg, transparent 0%, #F5C200 25%, #F5C200 75%, transparent 100%)",
-        }} />
-
-        <div style={{
-          position: "absolute", bottom: 0, left: 0, right: 0, height: "140px",
-          background: "linear-gradient(to top, #080b12 0%, transparent 100%)",
+          position: "absolute", bottom: 0, left: 0, right: 0, height: "1px",
+          background: "linear-gradient(90deg, transparent, rgba(0,0,0,0.08), transparent)",
         }} />
       </div>
 
@@ -134,9 +115,9 @@ export function HeroSection({ onStartScan }: HeroSectionProps) {
           display: "flex", alignItems: "center", gap: "14px",
           width: "200px", marginBottom: "28px",
         }}>
-          <div style={{ flex: 1, height: "1px", background: "linear-gradient(to right, transparent, rgba(245,194,0,0.4))" }} />
-          <div style={{ width: "7px", height: "7px", background: "#F5C200", transform: "rotate(45deg)", flexShrink: 0 }} />
-          <div style={{ flex: 1, height: "1px", background: "linear-gradient(to left, transparent, rgba(245,194,0,0.4))" }} />
+          <div style={{ flex: 1, height: "1px", background: "linear-gradient(to right, transparent, rgba(0,0,0,0.2))" }} />
+          <div style={{ width: "7px", height: "7px", background: "#111", transform: "rotate(45deg)", flexShrink: 0 }} />
+          <div style={{ flex: 1, height: "1px", background: "linear-gradient(to left, transparent, rgba(0,0,0,0.2))" }} />
         </div>
 
         {/* Headline */}
@@ -145,16 +126,14 @@ export function HeroSection({ onStartScan }: HeroSectionProps) {
           fontWeight: 800,
           lineHeight: 1.1,
           letterSpacing: "-0.03em",
-          color: "#f2f0eb",
+          color: "#111",
           marginBottom: "20px",
         }}>
           Uncover the true root cause
           <br />
           of your{" "}
           <span style={{
-            background: "linear-gradient(95deg, #F5C200 20%, #FFE566 100%)",
-            WebkitBackgroundClip: "text",
-            WebkitTextFillColor: "transparent",
+            color: "#ffffff",
           }}>
             hair loss.
           </span>
@@ -164,15 +143,15 @@ export function HeroSection({ onStartScan }: HeroSectionProps) {
         <p style={{
           fontSize: "clamp(0.95rem, 2.2vw, 1.1rem)",
           lineHeight: 1.85,
-          color: "rgba(242,240,235,0.52)",
+          color: "rgba(0,0,0,0.6)",
           maxWidth: "560px",
           marginBottom: "40px",
         }}>
           Trust a system refined over 35+ years of dedicated service to track your
           hair loss to its exact origin — achieving a{" "}
-          <span style={{ color: "rgba(242,240,235,0.8)", fontWeight: 500 }}>93% verified result rate</span>{" "}
+          <span style={{ color: "#000", fontWeight: 600 }}>93% verified result rate</span>{" "}
           and a{" "}
-          <span style={{ color: "rgba(242,240,235,0.8)", fontWeight: 500 }}>95% client satisfaction score</span>{" "}
+          <span style={{ color: "#000", fontWeight: 600 }}>95% client satisfaction score</span>{" "}
           across our specialized clinics.
         </p>
 
@@ -180,8 +159,8 @@ export function HeroSection({ onStartScan }: HeroSectionProps) {
         <button
           onClick={() => setShowForm(true)}
           style={{
-            background: "#F5C200",
-            color: "#080b12",
+            background: "#111",
+            color: "#FFD700",
             border: "none",
             borderRadius: "10px",
             padding: "16px 52px",
@@ -204,10 +183,11 @@ export function HeroSection({ onStartScan }: HeroSectionProps) {
           gridTemplateColumns: "repeat(3, 1fr)",
           width: "100%",
           maxWidth: "400px",
-          border: "1px solid rgba(245,194,0,0.18)",
+          border: "1px solid rgba(0,0,0,0.1)",
           borderRadius: "14px",
           overflow: "hidden",
-          background: "rgba(245,194,0,0.03)",
+          background: "rgba(255,255,255,0.3)",
+          backdropFilter: "blur(4px)",
         }}>
           {stats.map((stat, i) => (
             <div
@@ -215,13 +195,13 @@ export function HeroSection({ onStartScan }: HeroSectionProps) {
               style={{
                 padding: "20px 8px",
                 textAlign: "center",
-                borderRight: i < 2 ? "1px solid rgba(245,194,0,0.18)" : "none",
+                borderRight: i < 2 ? "1px solid rgba(0,0,0,0.1)" : "none",
               }}
             >
               <div style={{
                 fontSize: "clamp(1.5rem, 4vw, 1.9rem)",
                 fontWeight: 800,
-                color: "#F5C200",
+                color: "#111",
                 lineHeight: 1,
                 marginBottom: "6px",
               }}>
@@ -232,7 +212,7 @@ export function HeroSection({ onStartScan }: HeroSectionProps) {
                 fontWeight: 600,
                 textTransform: "uppercase",
                 letterSpacing: "0.12em",
-                color: "rgba(242,240,235,0.38)",
+                color: "rgba(0,0,0,0.5)",
               }}>
                 {stat.label}
               </div>

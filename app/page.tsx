@@ -73,7 +73,7 @@ export default function Home() {
   }
 
   return (
-    <main className="min-h-screen" style={{ background: "#ffffff" }}>
+    <main className="min-h-screen" style={{ background: "#FFFBF2" }}>
       <HeroSection onStartScan={handleStartScanFromHero} />
       <InfoSection onStartScan={handleStartScan} />
       <ReviewsSection />

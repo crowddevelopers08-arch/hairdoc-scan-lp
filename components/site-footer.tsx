@@ -38,9 +38,9 @@ export function SiteFooter() {
   return (
     <footer
       style={{
-        background: "#1a1a2e",
-        borderTop: "1px solid rgba(0,0,0,0.06)",
-        color: "#ccc",
+        background: "#FFCD2A",
+        borderTop: "1px solid rgba(0,0,0,0.08)",
+        color: "#111",
       }}
     >
       <style>{`
@@ -54,11 +54,11 @@ export function SiteFooter() {
           style={{
             fontSize: "clamp(1.7rem, 4vw, 2.4rem)",
             fontWeight: 800,
-            color: "#f2f0eb",
+            color: "#111",
             marginBottom: "28px",
           }}
         >
-          Visit <span style={{ color: "#F5C200" }}>Us</span>
+          Visit <span style={{ color: "#ffffff" }}>Us</span>
         </h2>
 
         <div className="ft-clinics">
@@ -67,24 +67,24 @@ export function SiteFooter() {
               key={c.name}
               style={{
                 borderRadius: "14px",
-                border: "1px solid rgba(255,255,255,0.1)",
-                background: "rgba(255,255,255,0.05)",
+                border: "1px solid rgba(0,0,0,0.1)",
+                background: "rgba(255,255,255,0.3)",
                 padding: "24px 22px",
               }}
             >
-              <h3 style={{ fontSize: "1.05rem", fontWeight: 700, color: "#f2f0eb", marginBottom: "10px" }}>
+              <h3 style={{ fontSize: "1.05rem", fontWeight: 700, color: "#111", marginBottom: "10px" }}>
                 {c.name}
               </h3>
-              <p style={{ fontSize: "0.88rem", lineHeight: 1.7, color: "#aaa", marginBottom: "14px" }}>
+              <p style={{ fontSize: "0.88rem", lineHeight: 1.7, color: "rgba(0,0,0,0.6)", marginBottom: "14px" }}>
                 {c.address}
               </p>
-              <p style={{ fontSize: "0.88rem", color: "#ccc", marginBottom: "6px" }}>
+              <p style={{ fontSize: "0.88rem", color: "#111", marginBottom: "6px" }}>
                 <span style={{ marginRight: "6px" }}>📞</span>
-                <a href={`tel:${c.phone.replace(/\s/g, "")}`} style={{ color: "#ccc", textDecoration: "none" }}>
+                <a href={`tel:${c.phone.replace(/\s/g, "")}`} style={{ color: "#111", textDecoration: "none" }}>
                   {c.phone}
                 </a>
               </p>
-              <p style={{ fontSize: "0.85rem", color: "#aaa", margin: 0 }}>
+              <p style={{ fontSize: "0.85rem", color: "rgba(0,0,0,0.6)", margin: 0 }}>
                 <span style={{ marginRight: "6px" }}>🕐</span>
                 {c.hours}
               </p>
@@ -94,7 +94,7 @@ export function SiteFooter() {
       </div>
 
       {/* ── Divider ── */}
-      <div style={{ height: "1px", background: "linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent)" }} />
+      <div style={{ height: "1px", background: "linear-gradient(90deg, transparent, rgba(0,0,0,0.1), transparent)" }} />
 
       {/* ── Bottom bar ── */}
       <div style={{ maxWidth: "1100px", margin: "0 auto", textAlign: "center", padding: "28px 24px" }}>
@@ -112,8 +112,8 @@ export function SiteFooter() {
             <Link
               key={link.href}
               href={link.href}
-              className="transition-colors hover:text-[#F5C200]"
-              style={{ fontSize: "0.88rem", color: "#ccc", textDecoration: "none" }}
+              className="transition-colors hover:text-[#111]"
+              style={{ fontSize: "0.88rem", color: "rgba(0,0,0,0.6)", textDecoration: "none" }}
             >
               {link.label}
             </Link>
@@ -121,11 +121,11 @@ export function SiteFooter() {
         </nav>
 
         <p style={{ fontSize: "0.82rem", lineHeight: 1.7, margin: "0 0 6px" }}>
-          <a href="mailto:info@hairdoc.in" style={{ color: "#ccc" }}>info@hairdoc.in</a>
+          <a href="mailto:info@hairdoc.in" style={{ color: "#111" }}>info@hairdoc.in</a>
           {"  ·  "}
-          <a href="tel:+918431117777" style={{ color: "#ccc" }}>+91 84311 17777</a>
+          <a href="tel:+918431117777" style={{ color: "#111" }}>+91 84311 17777</a>
         </p>
-        <p style={{ fontSize: "0.78rem", lineHeight: 1.7, margin: 0, color: "#999" }}>
+        <p style={{ fontSize: "0.78rem", lineHeight: 1.7, margin: 0, color: "rgba(0,0,0,0.5)" }}>
           © {new Date().getFullYear()} DR SATESSHS HAIR CLINIC &amp; RESEARCH CENTER PRIVATE LIMITED. All rights reserved.
         </p>
       </div>
