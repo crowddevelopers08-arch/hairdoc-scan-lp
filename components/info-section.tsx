@@ -3,6 +3,7 @@
 import { useState } from "react"
 import { BeforeAfterSlider } from "@/components/before-after-slider"
 import { RootCausesSection } from "@/components/root-causes-section"
+import { TitleAccent } from "@/components/title-accent"
 
 interface InfoSectionProps {
   onStartScan: () => void
@@ -78,7 +79,7 @@ function CtaButton({ onClick }: { onClick: () => void }) {
       style={{
         display: "inline-flex",
         alignItems: "center",
-        background: "#FFD700",
+        background: "#ffcb00",
         color: "#080b12",
         border: "none",
         borderRadius: "10px",
@@ -148,7 +149,7 @@ export function InfoSection({ onStartScan }: InfoSectionProps) {
             transition: background 0.25s, transform 0.25s;
           }
           .carousel-dot.active {
-            background: #FFD700;
+            background: #ffcb00;
             transform: scale(1.35);
           }
 
@@ -208,9 +209,7 @@ export function InfoSection({ onStartScan }: InfoSectionProps) {
             }}
           >
             Real Patients{" "}
-            <span style={{ color: "#FFD700" }}>
-              Real Stories
-            </span>
+            <TitleAccent>Real Stories</TitleAccent>
           </h2>
           <p
             style={{
@@ -295,7 +294,7 @@ export function InfoSection({ onStartScan }: InfoSectionProps) {
 
       <div style={{ height: "1px", background: "linear-gradient(90deg, transparent, rgba(0,0,0,0.06), transparent)" }} />
 
-      <div style={{ background: "rgba(255,235,142,0.48)" }}>
+      <div style={{ background: "#ffffff" }}>
         <RootCausesSection />
       </div>
 
@@ -304,7 +303,7 @@ export function InfoSection({ onStartScan }: InfoSectionProps) {
       {/* ─────────────────────────────────────────
           SECTION 3 – TREATMENTS
       ───────────────────────────────────────── */}
-      <section className="info-section" style={{ position: "relative", background: "rgba(255,235,142,0.48)" }}>
+      <section className="info-section" style={{ position: "relative", background: "#ffffff" }}>
         <div style={{ maxWidth: "1100px", margin: "0 auto" }}>
 
           {/* Heading */}
@@ -318,9 +317,7 @@ export function InfoSection({ onStartScan }: InfoSectionProps) {
               }}
             >
               Personalized Treatments After{" "}
-              <span style={{ color: "#FFD700" }}>
-                Root-Cause Analysis
-              </span>
+              <TitleAccent>Root-Cause Analysis</TitleAccent>
             </h2>
             <p style={{ fontSize: "1rem", lineHeight: 1.8, color: "#666", maxWidth: "680px", margin: "0 auto" }}>
               After your hair test, HairDoc recommends a treatment plan based on your scalp condition,
@@ -346,7 +343,7 @@ export function InfoSection({ onStartScan }: InfoSectionProps) {
                 <div
                   style={{
                     position: "absolute", top: 0, left: 0, right: 0, height: "2px",
-                    background: "linear-gradient(90deg, transparent, #FFD700, transparent)",
+                    background: "linear-gradient(90deg, transparent, #ffcb00, transparent)",
                   }}
                 />
                 <h3 style={{ fontSize: "1.15rem", fontWeight: 700, marginBottom: "12px", color: "#222" }}>
@@ -374,7 +371,7 @@ export function InfoSection({ onStartScan }: InfoSectionProps) {
       {/* ─────────────────────────────────────────
           SECTION 6 – THE HAIRDOC JOURNEY
       ───────────────────────────────────────── */}
-      <section className="info-section" style={{ position: "relative", background: "rgba(255,235,142,0.48)" }}>
+      <section className="info-section" style={{ position: "relative", background: "#ffffff" }}>
         <div style={{ maxWidth: "1100px", margin: "0 auto" }}>
 
           {/* Heading */}
@@ -386,7 +383,7 @@ export function InfoSection({ onStartScan }: InfoSectionProps) {
                 letterSpacing: "-0.02em",
               }}
             >
-              The HairDoc Journey
+              The <TitleAccent>HairDoc Journey</TitleAccent>
             </h2>
           </div>
 
@@ -408,7 +405,7 @@ export function InfoSection({ onStartScan }: InfoSectionProps) {
                 <div
                   style={{
                     position: "absolute", top: 0, left: 0, right: 0, height: "2px",
-                    background: "linear-gradient(90deg, transparent, #FFD700, transparent)",
+                    background: "linear-gradient(90deg, transparent, #ffcb00, transparent)",
                   }}
                 />
                 {/* Watermark number */}
@@ -427,7 +424,7 @@ export function InfoSection({ onStartScan }: InfoSectionProps) {
                   <span
                     style={{
                       fontSize: "11px", fontWeight: 700, letterSpacing: "0.18em",
-                      textTransform: "uppercase", color: "#FFD700",
+                      textTransform: "uppercase", color: "#111",
                       background: "rgba(255,215,0,0.1)",
                       border: "1px solid rgba(255,215,0,0.3)",
                       borderRadius: "999px", padding: "3px 12px",

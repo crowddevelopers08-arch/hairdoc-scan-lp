@@ -1,6 +1,7 @@
 "use client"
 
 import { useState, useEffect, useCallback } from "react"
+import { TitleAccent } from "@/components/title-accent"
 
 const reviews = [
   {
@@ -54,7 +55,7 @@ function ReviewCard({ review }: { review: (typeof reviews)[number] }) {
       }}
     >
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-        <span aria-label="5 out of 5 stars" style={{ color: "#FFD700", fontSize: "1.1rem", letterSpacing: "2px" }}>
+        <span aria-label="5 out of 5 stars" style={{ color: "#ffcb00", fontSize: "1.1rem", letterSpacing: "2px" }}>
           ★★★★★
         </span>
         <GoogleIcon />
@@ -74,7 +75,7 @@ function ReviewCard({ review }: { review: (typeof reviews)[number] }) {
             justifyContent: "center",
             background: "rgba(245,194,0,0.12)",
             border: "1px solid rgba(245,194,0,0.35)",
-            color: "#FFD700",
+            color: "#ffcb00",
             fontWeight: 700,
             flexShrink: 0,
           }}
@@ -115,7 +116,24 @@ export function ReviewsSection() {
   }, [paused, next])
 
   return (
-    <section className="info-section" style={{ textAlign: "center", background: "#ffffff" }}>
+    <section
+      className="info-section"
+      style={{
+        position: "relative",
+        overflow: "hidden",
+        textAlign: "center",
+        background: "#fffaf0",
+      }}
+    >
+      <div
+        aria-hidden="true"
+        style={{
+          position: "absolute",
+          inset: 0,
+          pointerEvents: "none",
+          background: "radial-gradient(circle at 14% 55%, transparent 0, transparent 210px, rgba(255,203,0,0.09) 211px, rgba(255,203,0,0.09) 315px, transparent 316px), radial-gradient(circle at 92% 84%, transparent 0, transparent 180px, rgba(255,203,0,0.08) 181px, rgba(255,203,0,0.08) 300px, transparent 301px)",
+        }}
+      />
       <style>{`
         .rv-carousel-outer {
           display: flex;
@@ -153,7 +171,7 @@ export function ReviewsSection() {
         }
         .rv-dot--active {
           width: 28px;
-          background: #FFD700 !important;
+          background: #ffcb00 !important;
         }
         .rv-nav-btn {
           flex-shrink: 0;
@@ -174,7 +192,7 @@ export function ReviewsSection() {
         }
         .rv-nav-btn:hover {
           background: #fffbeb;
-          border-color: #FFD700;
+          border-color: #ffcb00;
         }
         @media (max-width: 767px) {
           .rv-carousel-outer { gap: 0; }
@@ -182,10 +200,10 @@ export function ReviewsSection() {
         }
       `}</style>
 
-      <div style={{ maxWidth: "1100px", margin: "0 auto" }}>
+      <div style={{ position: "relative", zIndex: 1, maxWidth: "1100px", margin: "0 auto" }}>
         <h2 style={{ fontSize: "clamp(1.7rem, 4vw, 2.4rem)", fontWeight: 800, color: "#111", marginBottom: "12px" }}>
           Read It From Those Who{" "}
-          <span style={{ color: "#FFD700" }}>Regrew Their Confidence</span>
+          <TitleAccent>Regrew Their Confidence</TitleAccent>
         </h2>
         <p style={{ color: "#666", margin: "0 auto 36px", lineHeight: 1.7 }}>
           Real Google reviews from HairDoc patients
@@ -241,7 +259,7 @@ export function ReviewsSection() {
               key={i}
               className={`rv-dot${i === current ? " rv-dot--active" : ""}`}
               style={{
-                background: i === current ? "#FFD700" : "rgba(245,194,0,0.25)",
+                background: i === current ? "#ffcb00" : "rgba(245,194,0,0.25)",
               }}
               onClick={() => setCurrent(i)}
               aria-label={`Go to slide ${i + 1}`}

@@ -1,5 +1,7 @@
 "use client"
 
+import { TitleAccent } from "@/components/title-accent"
+
 export function HolisticPlanSection() {
   return (
     <div style={{ background: "#ffffff", color: "#111" }}>
@@ -9,7 +11,7 @@ export function HolisticPlanSection() {
           <p
             style={{
               fontSize: "11px", fontWeight: 700, letterSpacing: "0.22em",
-              textTransform: "uppercase", color: "#FFD700", marginBottom: "16px",
+              textTransform: "uppercase", color: "#111", marginBottom: "16px",
             }}
           >
             HAIRDOC&apos;S HOLISTIC PLAN FOR HAIR ISSUES
@@ -23,11 +25,11 @@ export function HolisticPlanSection() {
               letterSpacing: "-0.02em",
             }}
           >
-            The Root-Cause Way
+            The <TitleAccent>Root-Cause Way</TitleAccent>
           </h2>
           <p
             style={{
-              fontSize: "1rem", fontWeight: 700, color: "#FFD700",
+              fontSize: "1rem", fontWeight: 700, color: "#111",
               marginBottom: "24px", letterSpacing: "0.08em",
             }}
           >
@@ -48,7 +50,7 @@ export function HolisticPlanSection() {
             style={{
               display: "inline-flex",
               alignItems: "center",
-              background: "#FFD700",
+              background: "#ffcb00",
               color: "#080b12",
               border: "none",
               borderRadius: "10px",

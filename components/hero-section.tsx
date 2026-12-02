@@ -7,6 +7,7 @@ import { Label } from "@/components/ui/label"
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import type { FormData } from "./form-modal"
 import { CLINIC_LOCATIONS, HAIR_CONCERNS } from "@/lib/booking-options"
+import { TitleAccent } from "@/components/title-accent"
 
 interface HeroSectionProps {
   onStartScan: (data: FormData) => void
@@ -63,7 +64,7 @@ export function HeroSection({ onStartScan }: HeroSectionProps) {
         alignItems: "center",
         justifyContent: "center",
         overflow: "hidden",
-        background: "#FFCD2A",
+        background: "#fff8dc",
         padding: "20px 20px",
       }}
     >
@@ -71,13 +72,14 @@ export function HeroSection({ onStartScan }: HeroSectionProps) {
       {/* ── BACKGROUND ── */}
       <div style={{ position: "absolute", inset: 0, pointerEvents: "none", overflow: "hidden" }}>
 
-        <div style={{
-          position: "absolute", inset: 0,
-          background: `
-            radial-gradient(ellipse 80% 60% at -5% -10%, rgba(255,255,255,0.15) 0%, transparent 55%),
-            radial-gradient(ellipse 60% 45% at 108% 108%, rgba(255,255,255,0.1) 0%, transparent 50%)
-          `,
-        }} />
+        <div
+          aria-hidden="true"
+          style={{
+            position: "absolute",
+            inset: 0,
+            background: "radial-gradient(ellipse 72% 125% at -18% 50%, transparent 0 48%, rgba(255,203,0,0.055) 49% 52%, transparent 53% 57%, rgba(255,203,0,0.035) 58% 61%, transparent 62%), radial-gradient(ellipse 68% 115% at 118% 54%, transparent 0 48%, rgba(255,203,0,0.045) 49% 52%, transparent 53% 57%, rgba(255,203,0,0.03) 58% 61%, transparent 62%), radial-gradient(ellipse 50% 65% at 50% -20%, rgba(255,255,255,0.55), transparent 72%)",
+          }}
+        />
 
         <div style={{
           position: "absolute", bottom: 0, left: 0, right: 0, height: "1px",
@@ -132,11 +134,7 @@ export function HeroSection({ onStartScan }: HeroSectionProps) {
           Uncover the true root cause
           <br />
           of your{" "}
-          <span style={{
-            color: "#ffffff",
-          }}>
-            hair loss.
-          </span>
+          <TitleAccent>hair loss.</TitleAccent>
         </h1>
 
         {/* Subheadline */}
@@ -159,8 +157,8 @@ export function HeroSection({ onStartScan }: HeroSectionProps) {
         <button
           onClick={() => setShowForm(true)}
           style={{
-            background: "#111",
-            color: "#FFD700",
+            background: "#ffcb00",
+            color: "#111",
             border: "none",
             borderRadius: "10px",
             padding: "16px 52px",

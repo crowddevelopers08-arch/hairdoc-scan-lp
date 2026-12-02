@@ -4,6 +4,7 @@ import { useState } from "react"
 import { Loader2 } from "lucide-react"
 
 import { BOOKING_FORM_NAME, CLINIC_LOCATIONS as LOCATIONS, HAIR_CONCERNS } from "@/lib/booking-options"
+import { TitleAccent } from "@/components/title-accent"
 
 type Fields = { name: string; mobile: string; concern: string; location: string; date: string }
 const EMPTY: Fields = { name: "", mobile: "", concern: HAIR_CONCERNS[0], location: LOCATIONS[0], date: "" }
@@ -83,11 +84,11 @@ export function BookingFormSection() {
   }
 
   return (
-    <section id="book" className="info-section" style={{ scrollMarginTop: "16px", background: "rgba(255,235,142,0.74)" }}>
+    <section id="book" className="info-section" style={{ scrollMarginTop: "16px", background: "#ffffff" }}>
       <style>{`
         .bk-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 20px; }
         .bk-full { grid-column: 1 / -1; }
-        .bk-form input:focus, .bk-form select:focus { border-color: #FFD700 !important; box-shadow: 0 0 0 3px rgba(245,194,0,0.15); }
+        .bk-form input:focus, .bk-form select:focus { border-color: #ffcb00 !important; box-shadow: 0 0 0 3px rgba(245,194,0,0.15); }
         .bk-form select option { background: #fff; color: #1a1a2e; }
         @media (max-width: 640px) { .bk-grid { grid-template-columns: 1fr; } }
       `}</style>
@@ -104,10 +105,10 @@ export function BookingFormSection() {
           overflow: "hidden",
         }}
       >
-        <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: "2px", background: "linear-gradient(90deg, transparent, #FFD700, transparent)" }} />
+        <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: "2px", background: "linear-gradient(90deg, transparent, #ffcb00, transparent)" }} />
 
         <h2 style={{ textAlign: "center", fontSize: "clamp(1.5rem, 3.6vw, 2.1rem)", fontWeight: 800, color: "#111", margin: "0 0 28px", lineHeight: 1.25 }}>
-          Get a <span style={{ color: "#FFD700" }}>1:1 personalised</span> hair consultation in your city
+          Get a <TitleAccent>1:1 personalised</TitleAccent> hair consultation in your city
         </h2>
 
         <form className="bk-form" onSubmit={handleSubmit} noValidate>
@@ -195,7 +196,7 @@ export function BookingFormSection() {
                 alignItems: "center",
                 justifyContent: "center",
                 gap: "8px",
-                background: "#FFD700",
+                background: "#ffcb00",
                 color: "#080b12",
                 border: "none",
                 borderRadius: "10px",

@@ -1,3 +1,5 @@
+import { TitleAccent } from "@/components/title-accent"
+
 const causes = [
   {
     src: "/root-causes/cause-1.jpg",
@@ -27,7 +29,24 @@ const causes = [
 
 export function RootCausesSection() {
   return (
-    <section className="info-section" style={{ textAlign: "center" }}>
+    <section
+      className="info-section"
+      style={{
+        position: "relative",
+        overflow: "hidden",
+        textAlign: "center",
+        background: "#fffaf0",
+      }}
+    >
+      <div
+        aria-hidden="true"
+        style={{
+          position: "absolute",
+          inset: 0,
+          pointerEvents: "none",
+          background: "radial-gradient(circle at 8% 28%, transparent 0, transparent 190px, rgba(255,203,0,0.09) 191px, rgba(255,203,0,0.09) 300px, transparent 301px), radial-gradient(circle at 95% 78%, transparent 0, transparent 220px, rgba(255,203,0,0.07) 221px, rgba(255,203,0,0.07) 330px, transparent 331px)",
+        }}
+      />
       <style>{`
         .rc-track {
           display: grid;
@@ -50,10 +69,10 @@ export function RootCausesSection() {
           .rc-card { flex: 0 0 82%; scroll-snap-align: center; }
         }
       `}</style>
-      <div style={{ maxWidth: "1100px", margin: "0 auto" }}>
+      <div style={{ position: "relative", zIndex: 1, maxWidth: "1100px", margin: "0 auto" }}>
         <h2 style={{ fontSize: "clamp(1.7rem, 4vw, 2.4rem)", fontWeight: 800, color: "#111", marginBottom: "12px" }}>
           Multiple Root Causes of{" "}
-          <span style={{ color: "#FFD700" }}>Hair Loss</span>
+          <TitleAccent>Hair Loss</TitleAccent>
         </h2>
         <p style={{ color: "#666", maxWidth: "560px", margin: "0 auto 36px", lineHeight: 1.7 }}>
           Hair loss rarely has a single cause. Finding yours is the first step to treating it.
@@ -90,7 +109,7 @@ export function RootCausesSection() {
           style={{
             display: "inline-block",
             marginTop: "36px",
-            background: "#FFD700",
+            background: "#ffcb00",
             color: "#080b12",
             borderRadius: "10px",
             padding: "14px 40px",

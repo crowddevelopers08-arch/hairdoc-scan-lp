@@ -1,4 +1,5 @@
 import Link from "next/link"
+import { TitleAccent } from "@/components/title-accent"
 
 export const POLICY_LINKS = [
   { href: "/privacy-policy", label: "Privacy Policy" },
@@ -38,18 +39,29 @@ export function SiteFooter() {
   return (
     <footer
       style={{
-        background: "#FFCD2A",
+        position: "relative",
+        overflow: "hidden",
+        background: "#fffaf0",
         borderTop: "1px solid rgba(0,0,0,0.08)",
         color: "#111",
       }}
     >
+      <div
+        aria-hidden="true"
+        style={{
+          position: "absolute",
+          inset: 0,
+          pointerEvents: "none",
+          background: "radial-gradient(circle at 6% 32%, transparent 0, transparent 170px, rgba(255,203,0,0.09) 171px, rgba(255,203,0,0.09) 280px, transparent 281px), radial-gradient(circle at 96% 76%, transparent 0, transparent 220px, rgba(255,203,0,0.08) 221px, rgba(255,203,0,0.08) 340px, transparent 341px)",
+        }}
+      />
       <style>{`
         .ft-clinics { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
         @media (max-width: 700px) { .ft-clinics { grid-template-columns: 1fr; } }
       `}</style>
 
       {/* ── Visit Us ── */}
-      <div style={{ maxWidth: "1150px", margin: "0 auto", padding: "48px 24px 40px" }}>
+      <div style={{ position: "relative", zIndex: 1, maxWidth: "1150px", margin: "0 auto", padding: "48px 24px 40px" }}>
         <h2
           style={{
             fontSize: "clamp(1.7rem, 4vw, 2.4rem)",
@@ -58,7 +70,7 @@ export function SiteFooter() {
             marginBottom: "28px",
           }}
         >
-          Visit <span style={{ color: "#ffffff" }}>Us</span>
+          Visit <TitleAccent>Us</TitleAccent>
         </h2>
 
         <div className="ft-clinics">
@@ -68,7 +80,7 @@ export function SiteFooter() {
               style={{
                 borderRadius: "14px",
                 border: "1px solid rgba(0,0,0,0.1)",
-                background: "rgba(255,255,255,0.3)",
+                background: "rgba(255,255,255,0.88)",
                 padding: "24px 22px",
               }}
             >
@@ -94,10 +106,10 @@ export function SiteFooter() {
       </div>
 
       {/* ── Divider ── */}
-      <div style={{ height: "1px", background: "linear-gradient(90deg, transparent, rgba(0,0,0,0.1), transparent)" }} />
+      <div style={{ position: "relative", zIndex: 1, height: "1px", background: "linear-gradient(90deg, transparent, rgba(0,0,0,0.1), transparent)" }} />
 
       {/* ── Bottom bar ── */}
-      <div style={{ maxWidth: "1100px", margin: "0 auto", textAlign: "center", padding: "28px 24px" }}>
+      <div style={{ position: "relative", zIndex: 1, maxWidth: "1100px", margin: "0 auto", textAlign: "center", padding: "28px 24px" }}>
         <nav
           aria-label="Legal"
           style={{
