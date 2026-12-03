@@ -5,9 +5,6 @@ import { BeforeAfterSlider } from "@/components/before-after-slider"
 import { RootCausesSection } from "@/components/root-causes-section"
 import { TitleAccent } from "@/components/title-accent"
 
-interface InfoSectionProps {
-  onStartScan: () => void
-}
 
 const patientCases = [
   {
@@ -72,10 +69,14 @@ const journeySteps = [
 ]
 
 /* ── Reusable CTA button ── */
-function CtaButton({ onClick }: { onClick: () => void }) {
+function CtaButton() {
   return (
-    <button
-      onClick={onClick}
+    <a
+      href="#book"
+      onClick={(e) => {
+        e.preventDefault()
+        document.getElementById("book")?.scrollIntoView({ behavior: "smooth" })
+      }}
       style={{
         display: "inline-flex",
         alignItems: "center",
@@ -88,16 +89,17 @@ function CtaButton({ onClick }: { onClick: () => void }) {
         fontWeight: 700,
         cursor: "pointer",
         transition: "opacity 0.15s",
+        textDecoration: "none",
       }}
-      onMouseEnter={(e) => { (e.currentTarget as HTMLButtonElement).style.opacity = "0.82" }}
-      onMouseLeave={(e) => { (e.currentTarget as HTMLButtonElement).style.opacity = "1" }}
+      onMouseEnter={(e) => { (e.currentTarget as HTMLAnchorElement).style.opacity = "0.82" }}
+      onMouseLeave={(e) => { (e.currentTarget as HTMLAnchorElement).style.opacity = "1" }}
     >
       Get a 1:1 personalised hair consultation
-    </button>
+    </a>
   )
 }
 
-export function InfoSection({ onStartScan }: InfoSectionProps) {
+export function InfoSection() {
   const [activeIndex, setActiveIndex] = useState(0)
 
   const prev = () => setActiveIndex((i) => Math.max(0, i - 1))
@@ -361,7 +363,7 @@ export function InfoSection({ onStartScan }: InfoSectionProps) {
 
           {/* CTA */}
           <div style={{ textAlign: "center", marginTop: "48px" }}>
-            <CtaButton onClick={onStartScan} />
+            <CtaButton />
           </div>
         </div>
       </section>

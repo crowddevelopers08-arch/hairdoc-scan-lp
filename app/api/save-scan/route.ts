@@ -81,7 +81,7 @@ async function addNoteToTelecrmLead(leadId: string, name: string, phone: string,
   }
 }
 
-async function syncTelecrmLead(name: string, phone: string, imageUrl: string, formName: string, scheduleSummary: string, location = "", concern = "") {
+async function syncTelecrmLead(name: string, phone: string, imageUrl: string, formName: string, scheduleSummary: string, location = "", concern = "", paymentId = "", orderId = "", paymentAmount = "") {
   const apiUrl = process.env.TELECRM_API_URL
   const apiKey = process.env.TELECRM_API_KEY
 
@@ -90,7 +90,7 @@ async function syncTelecrmLead(name: string, phone: string, imageUrl: string, fo
     return { ok: false, status: "missing_config", leadIds: "", leadIdsArr: [] as string[], error: "TeleCRM not configured." }
   }
 
-  const detailsNote = [`Details:`, `Name: ${name}`, `Phone: ${phone}`, `Form: ${formName}`, concern ? `Concern: ${concern}` : null, location ? `Location: ${location}` : null, scheduleSummary ? `Consultation: ${scheduleSummary}` : null, imageUrl ? `Scan Image: ${imageUrl}` : null]
+  const detailsNote = [`Details:`, `Name: ${name}`, `Phone: ${phone}`, `Form: ${formName}`, concern ? `Concern: ${concern}` : null, location ? `Location: ${location}` : null, scheduleSummary ? `Consultation: ${scheduleSummary}` : null, paymentId ? `Payment: Paid` : null, paymentId ? `Razorpay Payment ID: ${paymentId}` : null, orderId ? `Razorpay Order ID: ${orderId}` : null, paymentAmount ? `Amount: ₹${paymentAmount}` : null, imageUrl ? `Scan Image: ${imageUrl}` : null]
     .filter(Boolean).join(" | ")
 
   const actions = [
@@ -99,7 +99,12 @@ async function syncTelecrmLead(name: string, phone: string, imageUrl: string, fo
     { type: "SYSTEM_NOTE", text: `Name: ${name}` },
     { type: "SYSTEM_NOTE", text: `Phone: ${phone}` },
     location ? { type: "SYSTEM_NOTE", text: `Location: ${location}` } : null,
+    concern ? { type: "SYSTEM_NOTE", text: `Concern: ${concern}` } : null,
     scheduleSummary ? { type: "SYSTEM_NOTE", text: `Consultation: ${scheduleSummary}` } : null,
+    paymentId ? { type: "SYSTEM_NOTE", text: `Booking Payment: Paid` } : null,
+    paymentId ? { type: "SYSTEM_NOTE", text: `Razorpay Payment ID: ${paymentId}` } : null,
+    orderId ? { type: "SYSTEM_NOTE", text: `Razorpay Order ID: ${orderId}` } : null,
+    paymentAmount ? { type: "SYSTEM_NOTE", text: `Payment Amount: ₹${paymentAmount}` } : null,
     imageUrl ? { type: "SYSTEM_NOTE", text: `Scan Image: ${imageUrl}` } : null,
   ].filter(Boolean)
 
@@ -173,7 +178,7 @@ async function saveTelecrmStatus(client: PrismaClient, id: number | null, telecr
 
 export async function POST(req: NextRequest) {
   try {
-    const { name, phone, location, problem, imageData, pageUrl, formName, consultationDate, consultationTime } = await req.json()
+    const { name, phone, location, problem, imageData, pageUrl, formName, consultationDate, consultationTime, paymentId: rawPaymentId, orderId: rawOrderId, paymentAmount: rawPaymentAmount } = await req.json()
 
     if (!name || !phone || !problem) {
       return NextResponse.json({ error: "Missing required fields" }, { status: 400 })
@@ -189,10 +194,15 @@ export async function POST(req: NextRequest) {
     const normalizedConsultationDate = typeof consultationDate === "string" ? consultationDate.trim() : ""
     const normalizedConsultationTime = typeof consultationTime === "string" ? consultationTime.trim() : ""
     const scheduleSummary = [normalizedConsultationDate, normalizedConsultationTime].filter(Boolean).join(" | ")
+    const normalizedPaymentId = typeof rawPaymentId === "string" ? rawPaymentId.trim() : ""
+    const normalizedOrderId = typeof rawOrderId === "string" ? rawOrderId.trim() : ""
+    const normalizedPaymentAmount = typeof rawPaymentAmount === "string" ? rawPaymentAmount.trim() : ""
+    const paymentStatus = normalizedPaymentId ? "paid" : ""
 
     const scanData = {
       name: normalizedName, phone: normalizedPhone, location: normalizedLocation,
       problem: normalizedProblem, imageData: normalizedImageData, pageUrl: normalizedPageUrl, formName: normalizedFormName,
+      paymentId: normalizedPaymentId, orderId: normalizedOrderId, paymentStatus, paymentAmount: normalizedPaymentAmount,
     }
 
     if (scheduleSummary) {
@@ -226,7 +236,7 @@ export async function POST(req: NextRequest) {
     const imageUrl = scanId && normalizedImageData ? `${origin}/api/scan-image/${scanId}` : ""
 
     // Call TeleCRM and get status
-    const telecrm = await syncTelecrmLead(normalizedName, normalizedPhone, imageUrl, normalizedFormName, scheduleSummary, normalizedLocation, normalizedProblem)
+    const telecrm = await syncTelecrmLead(normalizedName, normalizedPhone, imageUrl, normalizedFormName, scheduleSummary, normalizedLocation, normalizedProblem, normalizedPaymentId, normalizedOrderId, normalizedPaymentAmount)
 
     // Save TeleCRM status to DB immediately
     await saveTelecrmStatus(prisma, scanId, telecrm)

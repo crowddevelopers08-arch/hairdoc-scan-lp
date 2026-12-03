@@ -2,12 +2,22 @@
 
 import { useState } from "react"
 import { Loader2 } from "lucide-react"
+import Script from "next/script"
 
 import { BOOKING_FORM_NAME, CLINIC_LOCATIONS as LOCATIONS, HAIR_CONCERNS } from "@/lib/booking-options"
 import { TitleAccent } from "@/components/title-accent"
 
+declare global {
+  interface Window {
+    Razorpay: any
+  }
+}
+
 type Fields = { name: string; mobile: string; concern: string; location: string; date: string }
 const EMPTY: Fields = { name: "", mobile: "", concern: HAIR_CONCERNS[0], location: LOCATIONS[0], date: "" }
+
+const AMOUNT = 300
+const MRP = 500
 
 const inputStyle: React.CSSProperties = {
   width: "100%",
@@ -43,6 +53,108 @@ export function BookingFormSection() {
     setSubmitError("")
   }
 
+  const saveLead = async (paymentId: string, orderId: string, paidAmount: string) => {
+    try {
+      await fetch("/api/save-scan", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: fields.name.trim(),
+          phone: fields.mobile,
+          problem: fields.concern,
+          location: fields.location,
+          imageData: "",
+          pageUrl: window.location.href,
+          formName: BOOKING_FORM_NAME,
+          consultationDate: fields.date,
+          paymentId,
+          orderId,
+          paymentAmount: paidAmount,
+        }),
+      })
+    } catch {
+      // lead save is best-effort — payment already succeeded
+    }
+  }
+
+  const openRazorpay = async () => {
+    setSubmitting(true)
+    setSubmitError("")
+
+    try {
+      const res = await fetch("/api/create-order", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: fields.name.trim(),
+          phone: fields.mobile,
+          concern: fields.concern,
+          location: fields.location,
+          pageUrl: window.location.href,
+        }),
+      })
+
+      if (!res.ok) {
+        const data = await res.json().catch(() => null)
+        throw new Error(data?.error || "Failed to create order")
+      }
+
+      const { orderId, keyId, prefill } = await res.json()
+
+      const options = {
+        key: keyId,
+        amount: AMOUNT * 100,
+        currency: "INR",
+        name: "HairDoc",
+        description: "Hair Consultation Booking",
+        order_id: orderId,
+        prefill,
+        theme: { color: "#FFCD2A" },
+        handler: async (response: { razorpay_order_id: string; razorpay_payment_id: string; razorpay_signature: string }) => {
+          try {
+            const verifyRes = await fetch("/api/verify-payment", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(response),
+            })
+
+            const verifyData = await verifyRes.json().catch(() => null)
+
+            if (!verifyRes.ok) {
+              throw new Error(verifyData?.error || "Payment verification failed")
+            }
+
+            const paidAmount = verifyData?.amountPaid || String(AMOUNT)
+            await saveLead(response.razorpay_payment_id, response.razorpay_order_id, paidAmount)
+            setFields(EMPTY)
+            setErrors({})
+            setSubmitError("")
+            setSubmitting(false)
+            window.location.assign("/thank-you")
+          } catch (err) {
+            setSubmitError(err instanceof Error ? err.message : "Payment verification failed. Please contact support.")
+            setSubmitting(false)
+          }
+        },
+        modal: {
+          ondismiss: () => {
+            setSubmitting(false)
+          },
+        },
+      }
+
+      const rzp = new window.Razorpay(options)
+      rzp.on("payment.failed", () => {
+        setSubmitError("Payment failed. Please try again.")
+        setSubmitting(false)
+      })
+      rzp.open()
+    } catch (err) {
+      setSubmitError(err instanceof Error ? err.message : "Something went wrong. Please try again.")
+      setSubmitting(false)
+    }
+  }
+
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     const next: Partial<Record<keyof Fields, string>> = {}
@@ -55,36 +167,12 @@ export function BookingFormSection() {
       return
     }
 
-    setSubmitting(true)
-    setSubmitError("")
-    try {
-      const res = await fetch("/api/save-scan", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: fields.name.trim(),
-          phone: fields.mobile,
-          problem: fields.concern,
-          location: fields.location,
-          imageData: "",
-          pageUrl: window.location.href,
-          formName: BOOKING_FORM_NAME,
-          consultationDate: fields.date,
-        }),
-      })
-      if (!res.ok) {
-        const payload = await res.json().catch(() => null)
-        throw new Error(payload?.error || "Something went wrong. Please try again.")
-      }
-      window.location.assign("/thank-you")
-    } catch (err) {
-      setSubmitError(err instanceof Error ? err.message : "Something went wrong. Please try again.")
-      setSubmitting(false)
-    }
+    openRazorpay()
   }
 
   return (
     <section id="book" className="info-section" style={{ scrollMarginTop: "16px", background: "#ffffff" }}>
+      <Script src="https://checkout.razorpay.com/v1/checkout.js" strategy="lazyOnload" />
       <style>{`
         .bk-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 20px; }
         .bk-full { grid-column: 1 / -1; }
@@ -107,9 +195,30 @@ export function BookingFormSection() {
       >
         <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: "2px", background: "linear-gradient(90deg, transparent, #ffcb00, transparent)" }} />
 
-        <h2 style={{ textAlign: "center", fontSize: "clamp(1.5rem, 3.6vw, 2.1rem)", fontWeight: 800, color: "#111", margin: "0 0 28px", lineHeight: 1.25 }}>
+        <h2 style={{ textAlign: "center", fontSize: "clamp(1.5rem, 3.6vw, 2.1rem)", fontWeight: 800, color: "#111", margin: "0 0 8px", lineHeight: 1.25 }}>
           Get a <TitleAccent>1:1 personalised</TitleAccent> hair consultation in your city
         </h2>
+
+        {/* Price display */}
+        <div style={{ textAlign: "center", marginBottom: "28px" }}>
+          <span style={{ fontSize: "0.95rem", color: "#999", textDecoration: "line-through", marginRight: "10px" }}>
+            ₹{MRP}
+          </span>
+          <span style={{ fontSize: "1.3rem", fontWeight: 800, color: "#111" }}>
+            ₹{AMOUNT}
+          </span>
+          <span style={{
+            marginLeft: "10px",
+            fontSize: "0.75rem",
+            fontWeight: 700,
+            color: "#111",
+            background: "#FFCD2A",
+            padding: "3px 10px",
+            borderRadius: "999px",
+          }}>
+            {Math.round(((MRP - AMOUNT) / MRP) * 100)}% OFF
+          </span>
+        </div>
 
         <form className="bk-form" onSubmit={handleSubmit} noValidate>
           <div className="bk-grid">
@@ -207,7 +316,7 @@ export function BookingFormSection() {
               }}
             >
               {submitting && <Loader2 size={18} className="animate-spin" />}
-              {submitting ? "Submitting…" : "Book Hair Consultation"}
+              {submitting ? "Processing…" : `Pay ₹${AMOUNT} & Book Consultation`}
             </button>
           </div>
         </form>

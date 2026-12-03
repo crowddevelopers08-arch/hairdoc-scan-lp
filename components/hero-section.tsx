@@ -1,17 +1,4 @@
-"use client"
-
-import { useState } from "react"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog"
-import type { FormData } from "./form-modal"
-import { CLINIC_LOCATIONS, HAIR_CONCERNS } from "@/lib/booking-options"
 import { TitleAccent } from "@/components/title-accent"
-
-interface HeroSectionProps {
-  onStartScan: (data: FormData) => void
-}
 
 const stats = [
   { value: "93%", label: "Result Rate" },
@@ -19,41 +6,7 @@ const stats = [
   { value: "35+", label: "Years" },
 ]
 
-export function HeroSection({ onStartScan }: HeroSectionProps) {
-  const [showForm, setShowForm] = useState(false)
-  const [name, setName] = useState("")
-  const [phone, setPhone] = useState("")
-  const [concern, setConcern] = useState(HAIR_CONCERNS[0])
-  const [location, setLocation] = useState(CLINIC_LOCATIONS[0])
-  const [visitDate, setVisitDate] = useState("")
-  const [errors, setErrors] = useState<{ name?: string; phone?: string }>({})
-
-  const today = new Date().toISOString().split("T")[0]
-
-  const validate = () => {
-    const newErrors: { name?: string; phone?: string } = {}
-    if (!name.trim()) newErrors.name = "Full name is required"
-    if (!/^\d{10}$/.test(phone)) newErrors.phone = "Enter a valid 10-digit mobile number"
-    setErrors(newErrors)
-    return Object.keys(newErrors).length === 0
-  }
-
-  const handleSubmit = (e: React.SyntheticEvent<HTMLFormElement>) => {
-    e.preventDefault()
-    if (!validate()) return
-    onStartScan({ name: name.trim(), phone, problem: concern, location, visitDate })
-    setShowForm(false)
-    setName("")
-    setPhone("")
-    setConcern(HAIR_CONCERNS[0])
-    setLocation(CLINIC_LOCATIONS[0])
-    setVisitDate("")
-    setErrors({})
-  }
-
-  const fieldClass =
-    "h-10 w-full rounded-md border border-border bg-background px-3 text-sm text-foreground outline-none focus:border-primary focus:ring-2 focus:ring-primary/40"
-
+export function HeroSection() {
   return (
     <section
       className="md:min-h-screen"
@@ -71,7 +24,6 @@ export function HeroSection({ onStartScan }: HeroSectionProps) {
 
       {/* ── BACKGROUND ── */}
       <div style={{ position: "absolute", inset: 0, pointerEvents: "none", overflow: "hidden" }}>
-
         <div
           aria-hidden="true"
           style={{
@@ -80,7 +32,6 @@ export function HeroSection({ onStartScan }: HeroSectionProps) {
             background: "radial-gradient(ellipse 72% 125% at -18% 50%, transparent 0 48%, rgba(255,203,0,0.055) 49% 52%, transparent 53% 57%, rgba(255,203,0,0.035) 58% 61%, transparent 62%), radial-gradient(ellipse 68% 115% at 118% 54%, transparent 0 48%, rgba(255,203,0,0.045) 49% 52%, transparent 53% 57%, rgba(255,203,0,0.03) 58% 61%, transparent 62%), radial-gradient(ellipse 50% 65% at 50% -20%, rgba(255,255,255,0.55), transparent 72%)",
           }}
         />
-
         <div style={{
           position: "absolute", bottom: 0, left: 0, right: 0, height: "1px",
           background: "linear-gradient(90deg, transparent, rgba(0,0,0,0.08), transparent)",
@@ -154,9 +105,10 @@ export function HeroSection({ onStartScan }: HeroSectionProps) {
         </p>
 
         {/* CTA */}
-        <button
-          onClick={() => setShowForm(true)}
+        <a
+          href="#book"
           style={{
+            display: "inline-block",
             background: "#ffcb00",
             color: "#111",
             border: "none",
@@ -168,12 +120,15 @@ export function HeroSection({ onStartScan }: HeroSectionProps) {
             letterSpacing: "0.01em",
             transition: "opacity 0.15s",
             marginBottom: "48px",
+            textDecoration: "none",
           }}
-          onMouseEnter={(e) => { (e.currentTarget as HTMLButtonElement).style.opacity = "0.82" }}
-          onMouseLeave={(e) => { (e.currentTarget as HTMLButtonElement).style.opacity = "1" }}
+          onClick={(e) => {
+            e.preventDefault()
+            document.getElementById("book")?.scrollIntoView({ behavior: "smooth" })
+          }}
         >
           Get a 1:1 personalised hair consultation
-        </button>
+        </a>
 
         {/* Stats panel */}
         <div style={{
@@ -218,83 +173,6 @@ export function HeroSection({ onStartScan }: HeroSectionProps) {
           ))}
         </div>
       </div>
-
-      {/* ── FORM DIALOG ── */}
-      <Dialog open={showForm} onOpenChange={setShowForm}>
-        <DialogContent className="max-h-[92vh] overflow-y-auto border-border bg-card backdrop-blur-xl sm:max-w-md">
-          <DialogHeader>
-            <DialogTitle className="text-center text-2xl font-bold text-foreground">
-              Start Your Hair Analysis
-            </DialogTitle>
-            <DialogDescription className="text-center text-sm text-muted-foreground">
-              Enter your details to continue to camera scan
-            </DialogDescription>
-          </DialogHeader>
-          <form onSubmit={handleSubmit} noValidate className="mt-2 flex flex-col gap-4">
-            <div className="flex flex-col gap-2">
-              <Label htmlFor="hero-name" className="text-foreground">Full Name</Label>
-              <Input
-                id="hero-name"
-                autoComplete="name"
-                maxLength={400}
-                placeholder="Enter your full name"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                className="border-border bg-secondary focus:border-primary focus:ring-primary"
-              />
-              {errors.name && <p className="text-sm text-destructive">{errors.name}</p>}
-            </div>
-            <div className="flex flex-col gap-2">
-              <Label htmlFor="hero-phone" className="text-foreground">Mobile Number</Label>
-              <Input
-                id="hero-phone"
-                type="tel"
-                inputMode="numeric"
-                autoComplete="tel-national"
-                maxLength={10}
-                placeholder="10-digit mobile number"
-                value={phone}
-                onChange={(e) => setPhone(e.target.value.replace(/\D/g, "").slice(0, 10))}
-                className="border-border bg-secondary focus:border-primary focus:ring-primary"
-              />
-              {errors.phone && <p className="text-sm text-destructive">{errors.phone}</p>}
-            </div>
-            <div className="flex flex-col gap-2">
-              <Label htmlFor="hero-concern" className="text-foreground">Hair Concern</Label>
-              <select id="hero-concern" value={concern} onChange={(e) => setConcern(e.target.value)} className={fieldClass}>
-                {HAIR_CONCERNS.map((c) => (
-                  <option key={c} value={c} className="bg-card">{c}</option>
-                ))}
-              </select>
-            </div>
-            <div className="flex flex-col gap-2">
-              <Label htmlFor="hero-location" className="text-foreground">Location</Label>
-              <select id="hero-location" value={location} onChange={(e) => setLocation(e.target.value)} className={fieldClass}>
-                {CLINIC_LOCATIONS.map((l) => (
-                  <option key={l} value={l} className="bg-card">{l}</option>
-                ))}
-              </select>
-            </div>
-            <div className="flex flex-col gap-2">
-              <Label htmlFor="hero-date" className="text-foreground">Preferred Visit Date (optional)</Label>
-              <input
-                id="hero-date"
-                type="date"
-                min={today}
-                value={visitDate}
-                onChange={(e) => setVisitDate(e.target.value)}
-                className={fieldClass}
-              />
-            </div>
-            <Button
-              type="submit"
-              className="mt-2 w-full bg-primary text-primary-foreground transition-colors hover:bg-primary/90"
-            >
-              Continue
-            </Button>
-          </form>
-        </DialogContent>
-      </Dialog>
     </section>
   )
 }
