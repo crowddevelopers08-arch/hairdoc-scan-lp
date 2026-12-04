@@ -15,4 +15,8 @@ export const CLINIC_LOCATIONS = [
   "LBS Rd, Thane (W)",
 ]
 
+export const ONLINE_CONSULTATION = "I Need Online Consultation"
+
+export const BOOKING_LOCATIONS = [ONLINE_CONSULTATION, ...CLINIC_LOCATIONS]
+
 export const BOOKING_FORM_NAME = "scan lp booking form"

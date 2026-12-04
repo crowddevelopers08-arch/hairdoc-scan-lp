@@ -1,10 +1,10 @@
 "use client"
 
 import { useState } from "react"
-import { Loader2 } from "lucide-react"
+import { ChevronDown, Loader2, MoveRight } from "lucide-react"
 import Script from "next/script"
 
-import { BOOKING_FORM_NAME, CLINIC_LOCATIONS as LOCATIONS, HAIR_CONCERNS } from "@/lib/booking-options"
+import { BOOKING_FORM_NAME, CLINIC_LOCATIONS, HAIR_CONCERNS, ONLINE_CONSULTATION } from "@/lib/booking-options"
 import { TitleAccent } from "@/components/title-accent"
 
 declare global {
@@ -14,7 +14,7 @@ declare global {
 }
 
 type Fields = { name: string; mobile: string; concern: string; location: string; date: string }
-const EMPTY: Fields = { name: "", mobile: "", concern: HAIR_CONCERNS[0], location: LOCATIONS[0], date: "" }
+const EMPTY: Fields = { name: "", mobile: "", concern: HAIR_CONCERNS[0], location: ONLINE_CONSULTATION, date: "" }
 
 const AMOUNT = 299
 const MRP = 500
@@ -44,8 +44,10 @@ export function BookingFormSection() {
   const [errors, setErrors] = useState<Partial<Record<keyof Fields, string>>>({})
   const [submitting, setSubmitting] = useState(false)
   const [submitError, setSubmitError] = useState("")
+  const [locationMenuOpen, setLocationMenuOpen] = useState(false)
 
   const today = new Date().toISOString().split("T")[0]
+  const locationLabel = fields.location === ONLINE_CONSULTATION ? ONLINE_CONSULTATION : `Visit ${fields.location}`
 
   const update = (key: keyof Fields, value: string) => {
     setFields((f) => ({ ...f, [key]: value }))
@@ -265,11 +267,45 @@ export function BookingFormSection() {
 
             <div>
               <label htmlFor="bk-location" style={labelStyle}>Location</label>
-              <select id="bk-location" value={fields.location} onChange={(e) => update("location", e.target.value)} style={inputStyle}>
-                {LOCATIONS.map((l) => (
-                  <option key={l} value={l}>{l}</option>
-                ))}
-              </select>
+              <div style={{ position: "relative" }}>
+                <button
+                  id="bk-location"
+                  type="button"
+                  aria-haspopup="listbox"
+                  aria-expanded={locationMenuOpen}
+                  onClick={() => setLocationMenuOpen((open) => !open)}
+                  style={{ ...inputStyle, display: "flex", alignItems: "center", justifyContent: "space-between", cursor: "pointer", textAlign: "left" }}
+                >
+                  <span>{locationLabel}</span>
+                  <ChevronDown size={18} aria-hidden="true" style={{ transition: "transform 150ms ease", transform: locationMenuOpen ? "rotate(180deg)" : "rotate(0deg)" }} />
+                </button>
+                {locationMenuOpen && (
+                  <div role="listbox" aria-label="Location" style={{ position: "absolute", top: "calc(100% + 4px)", zIndex: 20, width: "100%", overflow: "hidden", border: "1px solid #ddd", borderRadius: "10px", background: "#fff", boxShadow: "0 10px 24px rgba(0, 0, 0, 0.12)" }}>
+                    <button
+                      type="button"
+                      role="option"
+                      aria-selected={fields.location === ONLINE_CONSULTATION}
+                      onClick={() => { update("location", ONLINE_CONSULTATION); setLocationMenuOpen(false) }}
+                      style={{ width: "100%", padding: "8px 14px", border: 0, background: fields.location === ONLINE_CONSULTATION ? "#f3f4f6" : "#fff", color: "#111", fontSize: "0.95rem", fontWeight: 700, textAlign: "left", cursor: "pointer" }}
+                    >
+                      {ONLINE_CONSULTATION}
+                    </button>
+                    {CLINIC_LOCATIONS.map((location) => (
+                      <button
+                        key={location}
+                        type="button"
+                        role="option"
+                        aria-selected={fields.location === location}
+                        onClick={() => { update("location", location); setLocationMenuOpen(false) }}
+                        style={{ width: "100%", display: "flex", alignItems: "center", gap: "8px", padding: "8px 14px", border: 0, borderTop: "1px solid #eee", background: fields.location === location ? "#f3f4f6" : "#fff", color: "#111", fontSize: "0.95rem", textAlign: "left", cursor: "pointer" }}
+                      >
+                        <MoveRight size={21} strokeWidth={2.25} aria-hidden="true" style={{ flexShrink: 0 }} />
+                        Visit {location}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
               {errors.location && <p style={{ color: "#dc2626", fontSize: "0.8rem", marginTop: "6px" }}>{errors.location}</p>}
             </div>
 

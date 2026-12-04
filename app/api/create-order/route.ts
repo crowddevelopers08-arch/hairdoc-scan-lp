@@ -4,7 +4,7 @@ export const dynamic = "force-dynamic";
 import { NextRequest, NextResponse } from "next/server";
 import { HAIRDOC_LP_FORM, basicAuth, bookingFeeRupees, razorpayKeys } from "@/lib/razorpay";
 import { istTimestamp, postToTeleCRM, telecrmPhone } from "@/lib/telecrm";
-import { CLINIC_LOCATIONS, HAIR_CONCERNS } from "@/lib/booking-options";
+import { BOOKING_LOCATIONS, HAIR_CONCERNS } from "@/lib/booking-options";
 
 const NOT_CONFIGURED = "Online payment is not available right now. Please call us to book.";
 const DEFAULT_SOURCE = "https://hairdocconsultation.in";
@@ -58,7 +58,7 @@ export async function POST(req: NextRequest) {
   if (!lead.name || !/^[6-9]\d{9}$/.test(lead.phone)) {
     return NextResponse.json({ error: "Please enter your name and a valid 10-digit mobile number." }, { status: 400 });
   }
-  if (!HAIR_CONCERNS.includes(lead.concern) || !CLINIC_LOCATIONS.includes(lead.location)) {
+  if (!HAIR_CONCERNS.includes(lead.concern) || !BOOKING_LOCATIONS.includes(lead.location)) {
     return NextResponse.json({ error: "Please select your concern and preferred location." }, { status: 400 });
   }
 
