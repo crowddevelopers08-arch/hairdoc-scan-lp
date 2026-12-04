@@ -14,31 +14,31 @@ export function HeroSection() {
         display: "flex",
         flexDirection: "column",
         alignItems: "center",
-        justifyContent: "center",
+        justifyContent: "flex-start",
         overflow: "hidden",
         background: "#fff8dc",
-        padding: "20px 32px 28px",
+        padding: "40px 48px 40px",
         minHeight: "100dvh",
       }}
     >
       <style>{`
         .hero-wrap {
           display: grid;
-          grid-template-columns: 1fr 1.15fr;
+          grid-template-columns: 1fr 1fr;
           gap: 52px;
-          align-items: start;
+          align-items: stretch;
           max-width: 1280px;
           width: 100%;
           position: relative;
           z-index: 10;
         }
         .hero-left { text-align: left; }
-        .hero-right { display: flex; justify-content: center; align-items: center; }
+        .hero-right { display: flex; justify-content: center; align-items: center; height: 100%; }
 
         .hero-ba {
           position: relative;
           width: 100%;
-          max-width: 540px;
+          max-width: 100%;
           display: flex;
           gap: 4px;
         }
@@ -132,7 +132,7 @@ export function HeroSection() {
         <img
           src="/Hair-Doc-logo.png"
           alt="HairDoc – Trichology Expert"
-          style={{ height: "clamp(50px, 8vw, 72px)", width: "auto", objectFit: "contain" }}
+          style={{ height: "clamp(64px, 10vw, 96px)", width: "auto", objectFit: "contain" }}
         />
       </div>
 

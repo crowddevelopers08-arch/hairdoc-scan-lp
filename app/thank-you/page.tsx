@@ -67,58 +67,23 @@ export default function ThankYouPage() {
             Our team will review your details and connect with you soon to confirm your consultation slot.
           </p>
 
-          {/* Promo code section */}
-          <div
+          <a
+            href="/"
             style={{
+              display: "inline-block",
               marginTop: "28px",
-              padding: "22px 20px",
-              borderRadius: "16px",
-              background: "linear-gradient(135deg, rgba(245,194,0,0.14), rgba(245,194,0,0.05))",
-              border: "1px solid rgba(245,194,0,0.4)",
-              boxShadow: "0 0 30px rgba(245,194,0,0.1)",
-              position: "relative",
-              overflow: "hidden",
+              padding: "14px 40px",
+              borderRadius: "10px",
+              background: "#F5C200",
+              color: "#080b12",
+              fontSize: "1rem",
+              fontWeight: 700,
+              textDecoration: "none",
+              transition: "opacity 0.15s",
             }}
           >
-            <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: "2px", background: "linear-gradient(90deg, transparent, #F5C200, transparent)" }} />
-            <p style={{ fontSize: "11px", fontWeight: 700, letterSpacing: "0.16em", textTransform: "uppercase", color: "#F5C200", marginBottom: "10px" }}>
-              Exclusive Offer
-            </p>
-            <div
-              style={{
-                display: "inline-block",
-                padding: "10px 24px",
-                borderRadius: "10px",
-                background: "rgba(245,194,0,0.15)",
-                border: "2px dashed rgba(245,194,0,0.6)",
-                fontSize: "1.5rem",
-                fontWeight: 900,
-                letterSpacing: "0.08em",
-                color: "#F5C200",
-                marginBottom: "14px",
-              }}
-            >
-              HairDoc@2026
-            </div>
-            <p
-              style={{
-                margin: "0 auto",
-                maxWidth: "380px",
-                lineHeight: 1.7,
-                fontSize: "0.95rem",
-                fontWeight: 600,
-                color: "#f2f0eb",
-                background: "linear-gradient(90deg, rgba(245,194,0,0.18), rgba(245,194,0,0.08))",
-                borderLeft: "3px solid #F5C200",
-                padding: "10px 14px",
-                borderRadius: "0 8px 8px 0",
-                textAlign: "left",
-              }}
-            >
-              If you visit the clinic with this code you will receive an{" "}
-              <span style={{ color: "#F5C200", fontWeight: 800 }}>additional discount up to 20%</span>
-            </p>
-          </div>
+            Back to Home
+          </a>
         </div>
       </main>
     </>
