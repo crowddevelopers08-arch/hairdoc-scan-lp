@@ -16,7 +16,7 @@ declare global {
 type Fields = { name: string; mobile: string; concern: string; location: string; date: string }
 const EMPTY: Fields = { name: "", mobile: "", concern: HAIR_CONCERNS[0], location: LOCATIONS[0], date: "" }
 
-const AMOUNT = 300
+const AMOUNT = 299
 const MRP = 500
 
 const inputStyle: React.CSSProperties = {

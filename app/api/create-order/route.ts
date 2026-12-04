@@ -8,7 +8,7 @@ import { CLINIC_LOCATIONS, HAIR_CONCERNS } from "@/lib/booking-options";
 
 const NOT_CONFIGURED = "Online payment is not available right now. Please call us to book.";
 const DEFAULT_SOURCE = "https://hairdocconsultation.in";
-const HARDCODED_FEE = 300;
+const HARDCODED_FEE = 299;
 
 interface HairDocLead {
   name: string;
