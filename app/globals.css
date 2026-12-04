@@ -1,6 +1,16 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
 
+@media (max-width: 640px) {
+  .title-accent {
+    color: #e0b400 !important;
+  }
+
+  .title-accent-underline {
+    stroke: #cda500;
+  }
+}
+
 @custom-variant dark (&:is(.dark *));
 
 :root {
