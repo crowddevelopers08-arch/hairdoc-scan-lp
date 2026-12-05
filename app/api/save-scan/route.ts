@@ -180,14 +180,14 @@ export async function POST(req: NextRequest) {
   try {
     const { name, phone, location, problem, imageData, pageUrl, formName, consultationDate, consultationTime, paymentId: rawPaymentId, orderId: rawOrderId, paymentAmount: rawPaymentAmount } = await req.json()
 
-    if (!name || !phone || !problem) {
+    if (!name || !phone) {
       return NextResponse.json({ error: "Missing required fields" }, { status: 400 })
     }
 
     const normalizedPhone = String(phone).trim()
     const normalizedName = String(name).trim()
     const normalizedLocation = typeof location === "string" ? location.trim() : ""
-    const normalizedProblem = String(problem).trim()
+    const normalizedProblem = typeof problem === "string" ? problem.trim() : ""
     const normalizedPageUrl = normalizeUrl(pageUrl, req)
     const normalizedImageData = typeof imageData === "string" ? imageData : ""
     const normalizedFormName = typeof formName === "string" && formName.trim() ? formName.trim() : DEFAULT_FORM_NAME

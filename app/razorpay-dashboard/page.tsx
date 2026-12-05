@@ -292,7 +292,6 @@ export default async function RazorpayDashboardPage({
                   <th style={thStyle}>#</th>
                   <th style={thStyle}>Name</th>
                   <th style={thStyle}>Phone</th>
-                  <th style={thStyle}>Concern</th>
                   <th style={thStyle}>Location</th>
                   <th style={thStyle}>Amount</th>
                   <th style={thStyle}>Status</th>
@@ -305,7 +304,7 @@ export default async function RazorpayDashboardPage({
               <tbody>
                 {scans.length === 0 ? (
                   <tr>
-                    <td colSpan={11} style={{ padding: "60px 20px", textAlign: "center", color: "#bbb", fontSize: "0.95rem" }}>
+                    <td colSpan={10} style={{ padding: "60px 20px", textAlign: "center", color: "#bbb", fontSize: "0.95rem" }}>
                       No payment records found.
                     </td>
                   </tr>
@@ -317,19 +316,6 @@ export default async function RazorpayDashboardPage({
                       </td>
                       <td style={{ ...tdStyle, fontWeight: 700, color: "#080b12" }}>{scan.name}</td>
                       <td style={{ ...tdStyle, fontFamily: "monospace", fontSize: "0.84rem" }}>{scan.phone}</td>
-                      <td style={tdStyle}>
-                        <span style={{
-                          display: "inline-block",
-                          padding: "3px 10px",
-                          borderRadius: "8px",
-                          fontSize: "0.78rem",
-                          fontWeight: 600,
-                          background: "rgba(255,203,0,0.1)",
-                          color: "#8a6d00",
-                        }}>
-                          {scan.problem}
-                        </span>
-                      </td>
                       <td style={{ ...tdStyle, maxWidth: "140px", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", color: "#666" }}>
                         {scan.location || "—"}
                       </td>

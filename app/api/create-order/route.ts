@@ -4,7 +4,7 @@ export const dynamic = "force-dynamic";
 import { NextRequest, NextResponse } from "next/server";
 import { HAIRDOC_LP_FORM, basicAuth, bookingFeeRupees, razorpayKeys } from "@/lib/razorpay";
 import { istTimestamp, postToTeleCRM, telecrmPhone } from "@/lib/telecrm";
-import { BOOKING_LOCATIONS, HAIR_CONCERNS } from "@/lib/booking-options";
+import { BOOKING_LOCATIONS } from "@/lib/booking-options";
 
 const NOT_CONFIGURED = "Online payment is not available right now. Please call us to book.";
 const DEFAULT_SOURCE = "https://hairdocconsultation.in";
@@ -13,7 +13,6 @@ const HARDCODED_FEE = 299;
 interface HairDocLead {
   name: string;
   phone: string;
-  concern: string;
   location: string;
   source: string;
 }
@@ -24,7 +23,6 @@ function pendingLeadPayload(lead: HairDocLead) {
     actions: [
       { type: "SYSTEM_NOTE" as const, text: `Form: ${HAIRDOC_LP_FORM}` },
       { type: "SYSTEM_NOTE" as const, text: `Booking payment: Pending (checkout opened ${istTimestamp()})` },
-      { type: "SYSTEM_NOTE" as const, text: `Concern: ${lead.concern}` },
       { type: "SYSTEM_NOTE" as const, text: `Location: ${lead.location}` },
       { type: "SYSTEM_NOTE" as const, text: `URL: ${lead.source}` },
     ],
@@ -50,7 +48,6 @@ export async function POST(req: NextRequest) {
   const lead: HairDocLead = {
     name: read("name").slice(0, 100),
     phone: read("phone").replace(/\D/g, ""),
-    concern: read("concern"),
     location: read("location"),
     source: (read("pageUrl") || req.headers.get("referer") || DEFAULT_SOURCE).slice(0, 250),
   };
@@ -58,8 +55,8 @@ export async function POST(req: NextRequest) {
   if (!lead.name || !/^[6-9]\d{9}$/.test(lead.phone)) {
     return NextResponse.json({ error: "Please enter your name and a valid 10-digit mobile number." }, { status: 400 });
   }
-  if (!HAIR_CONCERNS.includes(lead.concern) || !BOOKING_LOCATIONS.includes(lead.location)) {
-    return NextResponse.json({ error: "Please select your concern and preferred location." }, { status: 400 });
+  if (!BOOKING_LOCATIONS.includes(lead.location)) {
+    return NextResponse.json({ error: "Please select a preferred location." }, { status: 400 });
   }
 
   const crmSync = postToTeleCRM(pendingLeadPayload(lead)).catch((err) => {
@@ -79,7 +76,6 @@ export async function POST(req: NextRequest) {
           form: HAIRDOC_LP_FORM,
           name: lead.name,
           phone: lead.phone,
-          concern: lead.concern,
           location: lead.location,
           source: lead.source,
         },

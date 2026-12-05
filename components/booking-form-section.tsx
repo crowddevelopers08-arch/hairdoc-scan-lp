@@ -4,7 +4,7 @@ import { useState } from "react"
 import { ChevronDown, Loader2, MoveRight } from "lucide-react"
 import Script from "next/script"
 
-import { BOOKING_FORM_NAME, CLINIC_LOCATIONS, HAIR_CONCERNS, ONLINE_CONSULTATION } from "@/lib/booking-options"
+import { BOOKING_FORM_NAME, CLINIC_LOCATIONS, ONLINE_CONSULTATION } from "@/lib/booking-options"
 import { TitleAccent } from "@/components/title-accent"
 
 declare global {
@@ -13,8 +13,8 @@ declare global {
   }
 }
 
-type Fields = { name: string; mobile: string; concern: string; location: string; date: string }
-const EMPTY: Fields = { name: "", mobile: "", concern: HAIR_CONCERNS[0], location: ONLINE_CONSULTATION, date: "" }
+type Fields = { name: string; mobile: string; location: string }
+const EMPTY: Fields = { name: "", mobile: "", location: ONLINE_CONSULTATION }
 
 const AMOUNT = 299
 const MRP = 500
@@ -46,7 +46,6 @@ export function BookingFormSection() {
   const [submitError, setSubmitError] = useState("")
   const [locationMenuOpen, setLocationMenuOpen] = useState(false)
 
-  const today = new Date().toISOString().split("T")[0]
   const locationLabel = fields.location === ONLINE_CONSULTATION ? ONLINE_CONSULTATION : `Visit ${fields.location}`
 
   const update = (key: keyof Fields, value: string) => {
@@ -63,12 +62,10 @@ export function BookingFormSection() {
         body: JSON.stringify({
           name: fields.name.trim(),
           phone: fields.mobile,
-          problem: fields.concern,
           location: fields.location,
           imageData: "",
           pageUrl: window.location.href,
           formName: BOOKING_FORM_NAME,
-          consultationDate: fields.date,
           paymentId,
           orderId,
           paymentAmount: paidAmount,
@@ -90,7 +87,6 @@ export function BookingFormSection() {
         body: JSON.stringify({
           name: fields.name.trim(),
           phone: fields.mobile,
-          concern: fields.concern,
           location: fields.location,
           pageUrl: window.location.href,
         }),
@@ -162,7 +158,6 @@ export function BookingFormSection() {
     const next: Partial<Record<keyof Fields, string>> = {}
     if (!fields.name.trim()) next.name = "Full name is required"
     if (!/^\d{10}$/.test(fields.mobile)) next.mobile = "Enter a valid 10-digit mobile number"
-    if (!fields.concern) next.concern = "Please select a hair concern"
     if (!fields.location) next.location = "Please select a location"
     if (Object.keys(next).length) {
       setErrors(next)
@@ -180,6 +175,21 @@ export function BookingFormSection() {
         .bk-full { grid-column: 1 / -1; }
         .bk-form input:focus, .bk-form select:focus { border-color: #ffcb00 !important; box-shadow: 0 0 0 3px rgba(245,194,0,0.15); }
         .bk-form select option { background: #fff; color: #1a1a2e; }
+        .bk-price-row { position: relative; }
+        .bk-price-pair { display: flex; align-items: center; gap: 10px; padding: 7px 12px 7px 14px; border: 1px solid #f2d75f; border-radius: 12px; background: linear-gradient(135deg, #fffdf5, #fff7d9); box-shadow: 0 3px 10px rgba(231,190,18,.12); }
+        .bk-original-price { position: relative; display: inline-block; text-decoration: none; animation: bk-original-price-cycle 5.5s ease-in-out infinite; }
+        .bk-original-price::after { content: ""; position: absolute; left: -2px; right: -2px; top: 52%; height: 1.5px; border-radius: 999px; background: #aaa; transform: scaleX(0); transform-origin: left; animation: bk-strike-cycle 5.5s ease-in-out infinite; }
+        .bk-price-arrow { display: inline-flex; color: #b88d00; font-size: 1.15rem; font-weight: 800; animation: bk-price-arrow-move 5.5s ease-in-out infinite; }
+        .bk-offer-price { display: inline-block; transform-origin: left center; animation: bk-offer-price-cycle 5.5s cubic-bezier(.22, 1, .36, 1) infinite; }
+        .bk-offer-badge { position: relative; overflow: hidden; animation: bk-badge-breathe 2.8s ease-in-out 1s infinite; }
+        .bk-offer-badge::after { content: ""; position: absolute; inset: 0; width: 45%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.65), transparent); transform: translateX(-160%) skewX(-20deg); animation: bk-badge-shine 3.6s ease-in-out 1.4s infinite; }
+        @keyframes bk-original-price-cycle { 0%, 9% { opacity: 0; transform: translateX(7px); } 18%, 100% { opacity: 1; transform: translateX(0); } }
+        @keyframes bk-strike-cycle { 0%, 15% { transform: scaleX(0); } 25%, 100% { transform: scaleX(1); } }
+        @keyframes bk-offer-price-cycle { 0%, 22% { opacity: 0; transform: translateX(-9px) scale(.9); } 34%, 100% { opacity: 1; transform: translateX(0) scale(1); } }
+        @keyframes bk-price-arrow-move { 0%, 16% { opacity: 0; transform: translateX(-5px); } 26%, 100% { opacity: 1; transform: translateX(0); } }
+        @keyframes bk-badge-breathe { 0%, 100% { transform: scale(1); box-shadow: 0 2px 8px rgba(255,203,0,.3); } 50% { transform: scale(1.045); box-shadow: 0 5px 16px rgba(255,203,0,.48); } }
+        @keyframes bk-badge-shine { 0%, 55% { transform: translateX(-160%) skewX(-20deg); } 78%, 100% { transform: translateX(310%) skewX(-20deg); } }
+        @media (prefers-reduced-motion: reduce) { .bk-original-price, .bk-original-price::after, .bk-price-arrow, .bk-offer-price, .bk-offer-badge, .bk-offer-badge::after { animation: none; } }
         @media (max-width: 640px) { .bk-grid { grid-template-columns: 1fr; } }
       `}</style>
       <div
@@ -192,31 +202,30 @@ export function BookingFormSection() {
           border: "1px solid #e8e8e8",
           boxShadow: "0 4px 24px rgba(0,0,0,0.08)",
           position: "relative",
-          overflow: "hidden",
         }}
       >
-        <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: "2px", background: "linear-gradient(90deg, transparent, #ffcb00, transparent)" }} />
+        <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: "2px", borderRadius: "24px 24px 0 0", overflow: "hidden", background: "linear-gradient(90deg, transparent, #ffcb00, transparent)" }} />
 
         <h2 style={{ textAlign: "center", fontSize: "clamp(1.5rem, 3.6vw, 2.1rem)", fontWeight: 800, color: "#111", margin: "0 0 8px", lineHeight: 1.25 }}>
-          Get a <TitleAccent>1:1 personalised</TitleAccent> hair consultation in your city
+          Get a <TitleAccent>1:1 Online Personalised</TitleAccent> hair consultation
         </h2>
 
         {/* Price display */}
-        <div style={{ textAlign: "center", marginBottom: "28px" }}>
-          <span style={{ fontSize: "0.95rem", color: "#999", textDecoration: "line-through", marginRight: "10px" }}>
-            ₹{MRP}
-          </span>
-          <span style={{ fontSize: "1.3rem", fontWeight: 800, color: "#111" }}>
-            ₹{AMOUNT}
-          </span>
-          <span style={{
-            marginLeft: "10px",
-            fontSize: "0.75rem",
-            fontWeight: 700,
+        <div className="bk-price-row" style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "14px", marginBottom: "28px", padding: "14px 0" }}>
+          <div className="bk-price-pair">
+            <span className="bk-original-price" style={{ fontSize: "1.1rem", color: "#aaa", fontWeight: 500 }}>₹{MRP}</span>
+            <span className="bk-price-arrow" aria-hidden="true">→</span>
+            <span className="bk-offer-price" style={{ fontSize: "2rem", fontWeight: 900, color: "#111", letterSpacing: "-0.02em" }}>₹{AMOUNT}</span>
+          </div>
+          <span className="bk-offer-badge" style={{
+            fontSize: "0.78rem",
+            fontWeight: 800,
             color: "#111",
-            background: "#FFCD2A",
-            padding: "3px 10px",
+            background: "linear-gradient(135deg, #FFCD2A, #ffcb00)",
+            padding: "5px 14px",
             borderRadius: "999px",
+            boxShadow: "0 2px 8px rgba(255,203,0,0.3)",
+            letterSpacing: "0.02em",
           }}>
             {Math.round(((MRP - AMOUNT) / MRP) * 100)}% OFF
           </span>
@@ -253,16 +262,6 @@ export function BookingFormSection() {
                 style={inputStyle}
               />
               {errors.mobile && <p style={{ color: "#dc2626", fontSize: "0.8rem", marginTop: "6px" }}>{errors.mobile}</p>}
-            </div>
-
-            <div>
-              <label htmlFor="bk-concern" style={labelStyle}>Hair Concern</label>
-              <select id="bk-concern" value={fields.concern} onChange={(e) => update("concern", e.target.value)} style={inputStyle}>
-                {HAIR_CONCERNS.map((c) => (
-                  <option key={c} value={c}>{c}</option>
-                ))}
-              </select>
-              {errors.concern && <p style={{ color: "#dc2626", fontSize: "0.8rem", marginTop: "6px" }}>{errors.concern}</p>}
             </div>
 
             <div>
@@ -308,22 +307,6 @@ export function BookingFormSection() {
               </div>
               {errors.location && <p style={{ color: "#dc2626", fontSize: "0.8rem", marginTop: "6px" }}>{errors.location}</p>}
             </div>
-
-            <div className="bk-full">
-              <label htmlFor="bk-date" style={labelStyle}>Preferred Visit Date (optional)</label>
-              <input
-                id="bk-date"
-                type="date"
-                min={today}
-                value={fields.date}
-                onChange={(e) => update("date", e.target.value)}
-                style={inputStyle}
-              />
-            </div>
-
-            <p className="bk-full" style={{ margin: 0, fontSize: "0.88rem", color: "#555" }}>
-              📞 Our team will contact you within 24 hours.
-            </p>
 
             {submitError && (
               <p className="bk-full" role="alert" style={{ margin: 0, fontSize: "0.88rem", color: "#dc2626" }}>
