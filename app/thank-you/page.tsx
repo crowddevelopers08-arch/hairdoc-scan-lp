@@ -3,10 +3,10 @@ import Script from "next/script"
 export default function ThankYouPage() {
   return (
     <>
-      {/* Meta Pixel - Submit Application */}
-      <Script id="meta-pixel-submit-application" strategy="afterInteractive">
+      {/* Meta Pixel - Purchase Event */}
+      <Script id="meta-pixel-purchase" strategy="afterInteractive">
         {`
-          fbq('track', 'SubmitApplication');
+          fbq('track', 'Purchase', {currency: 'INR', value: 299});
         `}
       </Script>
 
